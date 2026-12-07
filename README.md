@@ -99,11 +99,10 @@ Make sure the backend is running before using features that require API connecti
 - Mobile application support.
 - Advanced analytics and notifications.
 
-## Project Team
+## Project Team alone
 
 - Md Taksir Alam
-- Meena Tharshini I
-- Poopriya P
+
 
 ## Academic Project
 
