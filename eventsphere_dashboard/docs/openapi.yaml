@@ -1,0 +1,678 @@
+openapi: 3.0.3
+info:
+  title: EventSphere REST API
+  version: 1.0.0
+  description: >-
+    OpenAPI reference for the routes mounted by the current EventSphere Express
+    backend. Request field validation, examples, response envelopes, and known
+    limitations are described in api-documentation.md. Authentication is not
+    implemented. Do not expose this API publicly without adding access control.
+servers:
+  - url: http://127.0.0.1:3000
+    description: Local backend default
+  - url: http://localhost:8080
+    description: Docker frontend host; Nginx proxies /api to the backend
+tags:
+  - name: Health
+  - name: Events
+  - name: Attendees
+  - name: Venues
+  - name: Resources
+  - name: Scheduling and optimization
+  - name: Budgets
+  - name: Expenses and approvals
+  - name: Sponsorships
+  - name: Notifications
+  - name: Analytics and forecasting
+security: []
+paths:
+  /api/health:
+    get:
+      tags: [Health]
+      summary: Check API and SQLite connectivity
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '503': {$ref: '#/components/responses/DatabaseUnavailable'}
+  /api/events:
+    get:
+      tags: [Events]
+      summary: List events
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '500': {$ref: '#/components/responses/ServerError'}
+    post:
+      tags: [Events]
+      summary: Create an event
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '201': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+  /api/events/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    get:
+      tags: [Events]
+      summary: Get an event
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    put:
+      tags: [Events]
+      summary: Replace an event
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+    delete:
+      tags: [Events]
+      summary: Delete an event
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /api/events/{id}/cancel:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    post:
+      tags: [Events]
+      summary: Cancel an event and release active resource assignments
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /api/attendees:
+    get:
+      tags: [Attendees]
+      summary: List attendees
+      parameters:
+        - in: query
+          name: limit
+          schema: {type: integer, minimum: 1, maximum: 500}
+        - in: query
+          name: offset
+          schema: {type: integer, minimum: 0}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+    post:
+      tags: [Attendees]
+      summary: Register an attendee
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '201': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+  /api/attendees/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    get:
+      tags: [Attendees]
+      summary: Get an attendee registration
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    put:
+      tags: [Attendees]
+      summary: Replace attendee registration details
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+    delete:
+      tags: [Attendees]
+      summary: Cancel an attendee registration
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /api/venues:
+    get:
+      tags: [Venues]
+      summary: List venues with bookings, conflicts, and utilization
+      parameters:
+        - {$ref: '#/components/parameters/FromDate'}
+        - {$ref: '#/components/parameters/ToDate'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+    post:
+      tags: [Venues]
+      summary: Create a venue
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '201': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+  /api/venues/utilization:
+    get:
+      tags: [Venues]
+      summary: Alias for venue listing with utilization
+      parameters:
+        - {$ref: '#/components/parameters/FromDate'}
+        - {$ref: '#/components/parameters/ToDate'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+  /api/venues/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    put:
+      tags: [Venues]
+      summary: Replace venue details
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+    delete:
+      tags: [Venues]
+      summary: Delete a venue with no event references
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /api/venues/{id}/availability:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    patch:
+      tags: [Venues]
+      summary: Change venue availability status
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+  /api/resources:
+    get:
+      tags: [Resources]
+      summary: List resources with assignment and utilization information
+      parameters:
+        - {$ref: '#/components/parameters/FromDate'}
+        - {$ref: '#/components/parameters/ToDate'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+    post:
+      tags: [Resources]
+      summary: Create a resource
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '201': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+  /api/resources/utilization:
+    get:
+      tags: [Resources]
+      summary: Alias for resource listing with utilization
+      parameters:
+        - {$ref: '#/components/parameters/FromDate'}
+        - {$ref: '#/components/parameters/ToDate'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+  /api/resources/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    put:
+      tags: [Resources]
+      summary: Replace resource inventory details
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+    delete:
+      tags: [Resources]
+      summary: Delete resource with no assignment history
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /api/resources/{id}/availability:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    patch:
+      tags: [Resources]
+      summary: Change resource availability status
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+  /api/resources/assignments:
+    get:
+      tags: [Resources]
+      summary: List event-resource assignments
+      parameters:
+        - {$ref: '#/components/parameters/FromDate'}
+        - {$ref: '#/components/parameters/ToDate'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+    post:
+      tags: [Resources]
+      summary: Assign a resource to an event with conflict recheck
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '201': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+  /api/resources/assignments/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    put:
+      tags: [Resources]
+      summary: Replace an assignment with availability recheck
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+  /api/resources/assignments/{id}/cancel:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    put:
+      tags: [Resources]
+      summary: Cancel a resource assignment
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+  /api/optimization/recommendations:
+    post:
+      tags: [Scheduling and optimization]
+      summary: Recommend venues and resources for an event schedule
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+  /api/optimization/forecast:
+    post:
+      tags: [Scheduling and optimization, Analytics and forecasting]
+      summary: Forecast attendee and resource requirements with availability recommendations
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '422': {$ref: '#/components/responses/Unprocessable'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+  /api/optimization/{eventId}/confirm:
+    parameters:
+      - {$ref: '#/components/parameters/EventId'}
+    put:
+      tags: [Scheduling and optimization]
+      summary: Confirm schedule and resource assignments after availability recheck
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+  /api/optimization/{eventId}/cancel:
+    parameters:
+      - {$ref: '#/components/parameters/EventId'}
+    post:
+      tags: [Scheduling and optimization]
+      summary: Release a confirmed event schedule and assignments
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+  /api/budgets:
+    get:
+      tags: [Budgets]
+      summary: List event budgets
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+    post:
+      tags: [Budgets]
+      summary: Create an event budget
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '201': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+  /api/budgets/event/{eventId}:
+    parameters:
+      - {$ref: '#/components/parameters/EventId'}
+    get:
+      tags: [Budgets]
+      summary: Find a budget by event ID
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /api/budgets/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    get:
+      tags: [Budgets]
+      summary: Get a budget by ID
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    put:
+      tags: [Budgets]
+      summary: Replace an event budget
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+    delete:
+      tags: [Budgets]
+      summary: Delete a budget
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /api/expenses:
+    get:
+      tags: [Expenses and approvals]
+      summary: List expenses with budget and approval summaries
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+    post:
+      tags: [Expenses and approvals]
+      summary: Record an expense
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '201': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+  /api/expenses/pending-approval:
+    get:
+      tags: [Expenses and approvals]
+      summary: List pending expense approvals
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+  /api/expenses/approval-summary:
+    get:
+      tags: [Expenses and approvals]
+      summary: Get approval counts and amounts by currency
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+  /api/expenses/event/{eventId}:
+    parameters:
+      - {$ref: '#/components/parameters/EventId'}
+    get:
+      tags: [Expenses and approvals]
+      summary: List expenses for an event
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /api/expenses/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    get:
+      tags: [Expenses and approvals]
+      summary: Get an expense and budget summary
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    put:
+      tags: [Expenses and approvals]
+      summary: Replace an expense and reset it to pending approval
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+    delete:
+      tags: [Expenses and approvals]
+      summary: Delete an expense
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /api/expenses/{id}/approve:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    put:
+      tags: [Expenses and approvals]
+      summary: Approve a pending expense
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+  /api/expenses/{id}/reject:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    put:
+      tags: [Expenses and approvals]
+      summary: Reject a pending expense
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+  /api/sponsorships:
+    get:
+      tags: [Sponsorships]
+      summary: List sponsorships with revenue summaries
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+    post:
+      tags: [Sponsorships]
+      summary: Create a sponsorship record
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '201': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+  /api/sponsorships/event/{eventId}:
+    parameters:
+      - {$ref: '#/components/parameters/EventId'}
+    get:
+      tags: [Sponsorships]
+      summary: List sponsorships for an event
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /api/sponsorships/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    get:
+      tags: [Sponsorships]
+      summary: Read a sponsorship and event summary
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    put:
+      tags: [Sponsorships]
+      summary: Replace a sponsorship record
+      requestBody: {$ref: '#/components/requestBodies/JsonObject'}
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+    delete:
+      tags: [Sponsorships]
+      summary: Delete a sponsorship record
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /api/notifications:
+    get:
+      tags: [Notifications]
+      summary: List notification delivery records
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+  /api/notifications/{id}:
+    parameters:
+      - {$ref: '#/components/parameters/Id'}
+    get:
+      tags: [Notifications]
+      summary: Read a notification delivery record
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /api/analytics/dashboard:
+    get:
+      tags: [Analytics and forecasting]
+      summary: Get dashboard analytics and report aggregates
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '503': {$ref: '#/components/responses/DatabaseUnavailable'}
+  /api/analytics/attendance-forecast/{eventId}:
+    parameters:
+      - {$ref: '#/components/parameters/EventId'}
+    get:
+      tags: [Analytics and forecasting]
+      summary: Forecast registrations for an upcoming event
+      responses:
+        '200': {$ref: '#/components/responses/Success'}
+        '400': {$ref: '#/components/responses/ValidationError'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '503': {$ref: '#/components/responses/DatabaseUnavailable'}
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: {type: integer, minimum: 1}
+    EventId:
+      name: eventId
+      in: path
+      required: true
+      schema: {type: integer, minimum: 1}
+    FromDate:
+      name: from
+      in: query
+      required: false
+      schema: {type: string, format: date}
+    ToDate:
+      name: to
+      in: query
+      required: false
+      schema: {type: string, format: date}
+  requestBodies:
+    JsonObject:
+      required: true
+      description: JSON request object. Consult api-documentation.md for endpoint-specific fields and validation.
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: true
+  responses:
+    Success:
+      description: Successful JSON response. Endpoint-specific envelope keys are described in api-documentation.md.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/SuccessEnvelope'}
+    ValidationError:
+      description: Request validation failed or the submitted JSON is invalid.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorEnvelope'}
+    UnsupportedMediaType:
+      description: Write endpoint requires Content-Type application/json.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorEnvelope'}
+    NotFound:
+      description: Requested record or related entity was not found.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorEnvelope'}
+    Conflict:
+      description: Duplicate record, invalid state transition, or resource/venue conflict.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorEnvelope'}
+    Unprocessable:
+      description: Forecast cannot be calculated from available input and historical data.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorEnvelope'}
+    DatabaseUnavailable:
+      description: SQLite is unavailable for the health or analytics operation.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorEnvelope'}
+    ServerError:
+      description: Unexpected server error.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ErrorEnvelope'}
+  schemas:
+    SuccessEnvelope:
+      type: object
+      properties:
+        data: {}
+        meta: {type: object, additionalProperties: true}
+        message: {type: string}
+      additionalProperties: true
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: {type: string}
+            message: {type: string}
+            details:
+              type: array
+              items:
+                type: object
+                required: [path, message]
+                properties:
+                  type: {type: string}
+                  path: {type: string}
+                  message: {type: string}

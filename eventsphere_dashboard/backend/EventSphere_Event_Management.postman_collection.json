@@ -1,0 +1,934 @@
+{
+  "info": {
+    "_postman_id": "2d770ced-8f20-47e7-a950-5e60c26b1de8",
+    "name": "EventSphere – Event Management APIs",
+    "description": "Event, attendee, budget, and expense REST API requests with health check. Set attendeeEventId, budgetEventId, and expenseEventId to existing events before running the corresponding folders. Expense totals are derived from SQLite expense rows.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "eventId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "attendeeEventId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "attendeeId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "attendeeRegistrationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "budgetEventId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "budgetId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "expenseEventId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "expenseId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Event",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_name\": \"Product Design Workshop\",\n  \"event_type\": \"Workshop\",\n  \"event_date\": \"2027-05-22\",\n  \"start_time\": \"09:30\",\n  \"end_time\": \"12:00\",\n  \"venue\": \"Innovation Hall\",\n  \"expected_attendees\": 40\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/events",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "events"
+          ]
+        },
+        "description": "Creates an event. Expected: 201 Created with the stored event under data. The test stores data.id as the collection variable eventId."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns 201 Created', function () { pm.response.to.have.status(201); });",
+              "const response = pm.response.json();",
+              "pm.test('returns a created event with an ID', function () { pm.expect(response.data).to.have.property('id'); });",
+              "pm.collectionVariables.set('eventId', String(response.data.id));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "View All Events",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/events",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "events"
+          ]
+        },
+        "description": "Lists events. Expected: 200 OK with an array under data."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('returns an events array', function () { pm.expect(pm.response.json().data).to.be.an('array'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "View Event by ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/events/{{eventId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "events",
+            "{{eventId}}"
+          ]
+        },
+        "description": "Fetches the ID saved by Create Event. Expected: 200 OK with one event under data."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('returns the requested event', function () { pm.expect(String(pm.response.json().data.id)).to.eql(pm.collectionVariables.get('eventId')); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update Event",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_name\": \"Product Design Workshop - Updated\",\n  \"event_type\": \"Workshop\",\n  \"event_date\": \"2027-05-22\",\n  \"start_time\": \"10:00\",\n  \"end_time\": \"12:30\",\n  \"venue\": \"Innovation Hall\",\n  \"expected_attendees\": 45\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/events/{{eventId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "events",
+            "{{eventId}}"
+          ]
+        },
+        "description": "Replaces all event fields. Expected: 200 OK with the updated event under data."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('returns the updated event', function () { pm.expect(pm.response.json().data.event_name).to.eql('Product Design Workshop - Updated'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete Event",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/events/{{eventId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "events",
+            "{{eventId}}"
+          ]
+        },
+        "description": "Deletes the temporary event created at the start of this collection. Expected: 200 OK with data.deleted set to true. Run this request even if earlier checks fail to clean up the temporary record."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('confirms deletion', function () { pm.expect(pm.response.json().data.deleted).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Backend Health Check",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "health"
+          ]
+        },
+        "description": "Checks API and SQLite connectivity. Expected: 200 OK with data.database equal to connected."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('reports connected SQLite database', function () { pm.expect(pm.response.json().database).to.eql('connected'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attendee Management APIs",
+      "description": "Run separately from the event CRUD sequence. Set the attendeeEventId collection variable to an existing event ID first. Registering and then cancelling creates a retained Cancelled attendee record by design.",
+      "item": [
+        {
+          "name": "Register a New Attendee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/attendees",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "attendees"
+              ]
+            },
+            "description": "Requires attendeeEventId to contain an existing EventSphere event ID. Expected: 201 Created; saves attendeeId and attendeeRegistrationId.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Jordan Example\",\n  \"email\": \"attendee.{{$guid}}@example.test\",\n  \"phone\": \"+1 415 555 0144\",\n  \"event_id\": {{attendeeEventId}},\n  \"category\": \"General\",\n  \"registration_date\": \"2026-11-17\",\n  \"notes\": \"Postman attendee API validation\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 201 Created', function () { pm.response.to.have.status(201); });",
+                  "const attendee = pm.response.json().data;",
+                  "pm.test('returns persisted attendee and registration IDs', function () { pm.expect(attendee.id).to.exist; pm.expect(attendee.registration_id).to.match(/^ATT-/); pm.expect(attendee.status).to.eql('Active'); });",
+                  "pm.collectionVariables.set('attendeeId', String(attendee.id));",
+                  "pm.collectionVariables.set('attendeeRegistrationId', attendee.registration_id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Retrieve All Attendees",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/attendees",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "attendees"
+              ]
+            },
+            "description": "Expected: 200 OK with an array under data."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('returns an attendee array', function () { pm.expect(pm.response.json().data).to.be.an('array'); });",
+                  "pm.test('includes the created attendee', function () { pm.expect(pm.response.json().data.some(a => String(a.id) === pm.collectionVariables.get('attendeeId'))).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Retrieve Attendee by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/attendees/{{attendeeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "attendees",
+                "{{attendeeId}}"
+              ]
+            },
+            "description": "Uses attendeeId stored by the registration request. Expected: 200 OK."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('returns the requested attendee', function () { pm.expect(String(pm.response.json().data.id)).to.eql(pm.collectionVariables.get('attendeeId')); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Attendee Details",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/attendees/{{attendeeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "attendees",
+                "{{attendeeId}}"
+              ]
+            },
+            "description": "Expected: 200 OK with updated attendee details. Status is server-managed and must not be supplied.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Jordan Example Updated\",\n  \"email\": \"attendee.updated.{{$guid}}@example.test\",\n  \"phone\": \"+1 415 555 0164\",\n  \"event_id\": {{attendeeEventId}},\n  \"category\": \"VIP\",\n  \"registration_date\": \"2026-11-17\",\n  \"notes\": \"Updated from Postman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('returns updated attendee details', function () { pm.expect(pm.response.json().data.full_name).to.eql('Jordan Example Updated'); pm.expect(pm.response.json().data.category).to.eql('VIP'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancel Attendee Registration",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/attendees/{{attendeeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "attendees",
+                "{{attendeeId}}"
+              ]
+            },
+            "description": "Soft-cancels the registration. Expected: 200 OK and status Cancelled; the attendee remains stored."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('confirms soft cancellation', function () { pm.expect(pm.response.json().data.status).to.eql('Cancelled'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify Cancelled Attendee Remains",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/attendees/{{attendeeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "attendees",
+                "{{attendeeId}}"
+              ]
+            },
+            "description": "Confirms cancellation persistence without deleting registration history. Expected: 200 OK with status Cancelled."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('attendee remains and is Cancelled', function () { pm.expect(pm.response.json().data.status).to.eql('Cancelled'); pm.expect(pm.response.json().data.registration_id).to.eql(pm.collectionVariables.get('attendeeRegistrationId')); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Event Budget APIs",
+      "description": "Run separately from the one-pass Event CRUD sequence. Set collection variable budgetEventId to an existing event ID. The final request deletes the budget record created by this folder; it never deletes the event.",
+      "item": [
+        {
+          "name": "Assign Budget to Event",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/budgets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "budgets"
+              ]
+            },
+            "description": "Expected: 201 Created; saves budgetId. Currency defaults to INR if omitted.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event_id\": {{budgetEventId}},\n  \"total_budget\": 250000.00,\n  \"currency\": \"INR\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 201 Created', function () { pm.response.to.have.status(201); });",
+                  "const budget = pm.response.json().data;",
+                  "pm.test('returns assigned budget', function () { pm.expect(budget.id).to.exist; pm.expect(budget.currency).to.eql('INR'); pm.expect(budget.total_budget).to.eql(250000); });",
+                  "pm.collectionVariables.set('budgetId', String(budget.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Retrieve All Budgets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/budgets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "budgets"
+              ]
+            },
+            "description": "Expected: 200 OK with a data array."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('returns a budgets array', function () { pm.expect(pm.response.json().data).to.be.an('array'); });",
+                  "pm.test('includes the assigned budget', function () { pm.expect(pm.response.json().data.some(b => String(b.id) === pm.collectionVariables.get('budgetId'))).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Retrieve Budget by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/budgets/{{budgetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "budgets",
+                "{{budgetId}}"
+              ]
+            },
+            "description": "Expected: 200 OK with the budget saved by the assignment request."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('returns requested budget', function () { pm.expect(String(pm.response.json().data.id)).to.eql(pm.collectionVariables.get('budgetId')); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Retrieve Budget by Event ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/budgets/event/{{budgetEventId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "budgets",
+                "event",
+                "{{budgetEventId}}"
+              ]
+            },
+            "description": "Expected: 200 OK with the event's unique budget."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('returns budget for requested event', function () { pm.expect(String(pm.response.json().data.event_id)).to.eql(pm.collectionVariables.get('budgetEventId')); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Event Budget",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/budgets/{{budgetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "budgets",
+                "{{budgetId}}"
+              ]
+            },
+            "description": "Expected: 200 OK with updated total budget and currency.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_budget\": 275000.00,\n  \"currency\": \"INR\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('returns updated budget', function () { pm.expect(pm.response.json().data.total_budget).to.eql(275000); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete Event Budget",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/budgets/{{budgetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "budgets",
+                "{{budgetId}}"
+              ]
+            },
+            "description": "Deletes only the budget row created by this folder. Expected: 200 OK with deleted true."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('confirms budget deletion', function () { pm.expect(pm.response.json().data.deleted).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Expense Management APIs",
+      "description": "Set expenseEventId to an existing event before running. The API automatically links expenses to that event's current budget when present; a missing budget is handled in the returned budget_summary. The final request deletes the expense created by this folder.",
+      "item": [
+        {
+          "name": "Add Expense",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses"
+              ]
+            },
+            "description": "Expected: 201 Created with the saved expense and a freshly calculated budget_summary.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event_id\": {{expenseEventId}},\n  \"expense_title\": \"Catering service\",\n  \"description\": \"Postman expense API example\",\n  \"category\": \"Catering\",\n  \"amount\": 1234.5,\n  \"expense_date\": \"2026-11-17\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 201 Created', function () { pm.response.to.have.status(201); });",
+                  "const expense = pm.response.json().data;",
+                  "pm.test('returns saved expense fields', function () { pm.expect(expense.id).to.exist; pm.expect(expense.category).to.eql('Catering'); pm.expect(expense.amount).to.eql(1234.5); });",
+                  "pm.collectionVariables.set('expenseId', String(expense.id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Retrieve All Expenses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses"
+              ]
+            },
+            "description": "Expected: 200 OK with data array and event budget_summaries."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('returns expenses and calculated summaries', function () { pm.expect(pm.response.json().data).to.be.an('array'); pm.expect(pm.response.json().budget_summaries).to.be.an('array'); });",
+                  "pm.test('includes created expense', function () { pm.expect(pm.response.json().data.some(e => String(e.id) === pm.collectionVariables.get('expenseId'))).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Retrieve Expense by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/{{expenseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "{{expenseId}}"
+              ]
+            },
+            "description": "Expected: 200 OK with expense and current event budget_summary."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('returns requested expense', function () { pm.expect(String(pm.response.json().data.id)).to.eql(pm.collectionVariables.get('expenseId')); });",
+                  "pm.test('returns a budget summary', function () { pm.expect(pm.response.json().budget_summary).to.have.property('total_expenses'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Retrieve Expenses by Event ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/event/{{expenseEventId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "event",
+                "{{expenseEventId}}"
+              ]
+            },
+            "description": "Expected: 200 OK with event expenses and derived budget summary."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('returns an event expense array', function () { pm.expect(pm.response.json().data).to.be.an('array'); });",
+                  "pm.test('includes the newly created expense', function () { pm.expect(pm.response.json().data.some(e => String(e.id) === pm.collectionVariables.get('expenseId'))).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Expense",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/{{expenseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "{{expenseId}}"
+              ]
+            },
+            "description": "Expected: 200 OK. Summary is recalculated from the updated expense row.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event_id\": {{expenseEventId}},\n  \"expense_title\": \"Catering service updated\",\n  \"description\": \"Updated from Postman\",\n  \"category\": \"Catering\",\n  \"amount\": 1500.25,\n  \"expense_date\": \"2026-11-17\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('returns updated amount and summary', function () { pm.expect(pm.response.json().data.amount).to.eql(1500.25); pm.expect(pm.response.json().budget_summary).to.have.property('total_expenses'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete Expense",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/expenses/{{expenseId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "expenses",
+                "{{expenseId}}"
+              ]
+            },
+            "description": "Deletes the expense created by this folder and returns the recalculated budget_summary."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('returns 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.test('confirms expense deletion and updated summary', function () { pm.expect(pm.response.json().data.deleted).to.eql(true); pm.expect(pm.response.json().budget_summary).to.have.property('total_expenses'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

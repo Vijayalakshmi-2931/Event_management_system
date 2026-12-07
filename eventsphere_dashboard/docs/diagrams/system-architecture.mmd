@@ -1,0 +1,25 @@
+flowchart LR
+  subgraph Browser[Organizer browser]
+    UI[Static UI: index.html + style.css]
+    JS[script.js + milestone3.js\nDashboard, events, attendees, venues, resources, reports, analytics]
+    LS[(localStorage\nVendors, tickets, check-in, some schedules)]
+    QR[QRCode.js CDN]
+    UI --> JS
+    JS <--> LS
+    JS --> QR
+  end
+
+  subgraph Compose[Docker Compose]
+    Caddy[Caddy optional production profile\nHTTPS]
+    Nginx[Nginx static frontend\n/api proxy]
+    Express[Node.js + Express REST API]
+    SQLite[(SQLite file\nDocker named volume)]
+    Caddy --> Nginx
+    Nginx -->|private Compose network| Express
+    Express --> SQLite
+  end
+
+  Browser -->|Docker/deployment: same-origin /api| Nginx
+  Browser -.->|Live Server: direct localhost API| Express
+  Express --> SMTP[Nodemailer SMTP optional\ntest mode by default]
+  Express -. local development .-> LocalDB[(backend/data/eventsphere.sqlite)]

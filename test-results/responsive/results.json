@@ -1,0 +1,7037 @@
+{
+  "nav": [
+    {
+      "page": "dashboard",
+      "href": "#dashboard"
+    },
+    {
+      "page": "events",
+      "href": "#events"
+    },
+    {
+      "page": "venues",
+      "href": "#venues"
+    },
+    {
+      "page": "resources",
+      "href": "#resources"
+    },
+    {
+      "page": "scheduling",
+      "href": "#scheduling"
+    },
+    {
+      "page": "reports",
+      "href": "#reports"
+    },
+    {
+      "page": "budgets",
+      "href": "#budgets"
+    },
+    {
+      "page": "expenses",
+      "href": "#expenses"
+    },
+    {
+      "page": "sponsorships",
+      "href": "#sponsorships"
+    },
+    {
+      "page": "notifications",
+      "href": "#notifications"
+    },
+    {
+      "page": "attendees",
+      "href": "#attendees"
+    },
+    {
+      "page": "tickets",
+      "href": "#tickets"
+    },
+    {
+      "page": "ticket-verification",
+      "href": "#ticket-verification"
+    },
+    {
+      "page": "attendance",
+      "href": "#attendance"
+    },
+    {
+      "page": "vendors",
+      "href": "#vendors"
+    }
+  ],
+  "results": [
+    {
+      "size": "desktop_1920x1080",
+      "view": "Organizer Dashboard",
+      "active": "dashboard",
+      "bodyWidth": 1905,
+      "docWidth": 1905,
+      "viewport": 1920,
+      "overflow": false,
+      "scrollHeight": 2427,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "desktop_1920x1080",
+      "view": "Event Management",
+      "active": "events",
+      "bodyWidth": 1905,
+      "docWidth": 1905,
+      "viewport": 1920,
+      "overflow": false,
+      "scrollHeight": 1150,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "desktop_1920x1080",
+      "view": "Attendee Registration",
+      "active": "attendees",
+      "bodyWidth": 1920,
+      "docWidth": 1920,
+      "viewport": 1920,
+      "overflow": false,
+      "scrollHeight": 1080,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "desktop_1920x1080",
+      "view": "Ticket Verification",
+      "active": "ticket-verification",
+      "bodyWidth": 1920,
+      "docWidth": 1920,
+      "viewport": 1920,
+      "overflow": false,
+      "scrollHeight": 1080,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "desktop_1920x1080",
+      "view": "Venue Management",
+      "active": "venues",
+      "bodyWidth": 1920,
+      "docWidth": 1920,
+      "viewport": 1920,
+      "overflow": false,
+      "scrollHeight": 1080,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "desktop_1920x1080",
+      "view": "Resource Management",
+      "active": "resources",
+      "bodyWidth": 1905,
+      "docWidth": 1905,
+      "viewport": 1920,
+      "overflow": false,
+      "scrollHeight": 2299,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "desktop_1920x1080",
+      "view": "Event Scheduling",
+      "active": "scheduling",
+      "bodyWidth": 1905,
+      "docWidth": 1905,
+      "viewport": 1920,
+      "overflow": false,
+      "scrollHeight": 1371,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "desktop_1920x1080",
+      "view": "Vendor Management",
+      "active": "vendors",
+      "bodyWidth": 1905,
+      "docWidth": 1905,
+      "viewport": 1920,
+      "overflow": false,
+      "scrollHeight": 1283,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "desktop_1920x1080",
+      "view": "Budget Management",
+      "active": "budgets",
+      "bodyWidth": 1920,
+      "docWidth": 1920,
+      "viewport": 1920,
+      "overflow": false,
+      "scrollHeight": 1080,
+      "buttons": 144,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "desktop_1920x1080",
+      "view": "Expense Management",
+      "active": "expenses",
+      "bodyWidth": 1905,
+      "docWidth": 1905,
+      "viewport": 1920,
+      "overflow": false,
+      "scrollHeight": 1111,
+      "buttons": 148,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "desktop_1920x1080",
+      "view": "Sponsorship Management",
+      "active": "sponsorships",
+      "bodyWidth": 1920,
+      "docWidth": 1920,
+      "viewport": 1920,
+      "overflow": false,
+      "scrollHeight": 1080,
+      "buttons": 154,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "desktop_1920x1080",
+      "view": "Notifications",
+      "active": "notifications",
+      "bodyWidth": 1920,
+      "docWidth": 1920,
+      "viewport": 1920,
+      "overflow": false,
+      "scrollHeight": 1080,
+      "buttons": 154,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "desktop_1920x1080",
+      "view": "Reports",
+      "active": "reports",
+      "bodyWidth": 1905,
+      "docWidth": 1905,
+      "viewport": 1920,
+      "overflow": false,
+      "scrollHeight": 3804,
+      "buttons": 154,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "laptop_1366x768",
+      "view": "Organizer Dashboard",
+      "active": "dashboard",
+      "bodyWidth": 1351,
+      "docWidth": 1351,
+      "viewport": 1366,
+      "overflow": false,
+      "scrollHeight": 2427,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "laptop_1366x768",
+      "view": "Event Management",
+      "active": "events",
+      "bodyWidth": 1351,
+      "docWidth": 1351,
+      "viewport": 1366,
+      "overflow": false,
+      "scrollHeight": 1150,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "laptop_1366x768",
+      "view": "Attendee Registration",
+      "active": "attendees",
+      "bodyWidth": 1351,
+      "docWidth": 1351,
+      "viewport": 1366,
+      "overflow": false,
+      "scrollHeight": 818,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "laptop_1366x768",
+      "view": "Ticket Verification",
+      "active": "ticket-verification",
+      "bodyWidth": 1366,
+      "docWidth": 1366,
+      "viewport": 1366,
+      "overflow": false,
+      "scrollHeight": 768,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "laptop_1366x768",
+      "view": "Venue Management",
+      "active": "venues",
+      "bodyWidth": 1351,
+      "docWidth": 1351,
+      "viewport": 1366,
+      "overflow": false,
+      "scrollHeight": 899,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "laptop_1366x768",
+      "view": "Resource Management",
+      "active": "resources",
+      "bodyWidth": 1351,
+      "docWidth": 1351,
+      "viewport": 1366,
+      "overflow": false,
+      "scrollHeight": 2299,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "laptop_1366x768",
+      "view": "Event Scheduling",
+      "active": "scheduling",
+      "bodyWidth": 1351,
+      "docWidth": 1351,
+      "viewport": 1366,
+      "overflow": false,
+      "scrollHeight": 1371,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "laptop_1366x768",
+      "view": "Vendor Management",
+      "active": "vendors",
+      "bodyWidth": 1351,
+      "docWidth": 1351,
+      "viewport": 1366,
+      "overflow": false,
+      "scrollHeight": 1283,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "laptop_1366x768",
+      "view": "Budget Management",
+      "active": "budgets",
+      "bodyWidth": 1366,
+      "docWidth": 1366,
+      "viewport": 1366,
+      "overflow": false,
+      "scrollHeight": 768,
+      "buttons": 144,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "laptop_1366x768",
+      "view": "Expense Management",
+      "active": "expenses",
+      "bodyWidth": 1351,
+      "docWidth": 1351,
+      "viewport": 1366,
+      "overflow": false,
+      "scrollHeight": 1111,
+      "buttons": 148,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "laptop_1366x768",
+      "view": "Sponsorship Management",
+      "active": "sponsorships",
+      "bodyWidth": 1351,
+      "docWidth": 1351,
+      "viewport": 1366,
+      "overflow": false,
+      "scrollHeight": 945,
+      "buttons": 154,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "laptop_1366x768",
+      "view": "Notifications",
+      "active": "notifications",
+      "bodyWidth": 1366,
+      "docWidth": 1366,
+      "viewport": 1366,
+      "overflow": false,
+      "scrollHeight": 768,
+      "buttons": 154,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "laptop_1366x768",
+      "view": "Reports",
+      "active": "reports",
+      "bodyWidth": 1351,
+      "docWidth": 1351,
+      "viewport": 1366,
+      "overflow": false,
+      "scrollHeight": 3834,
+      "buttons": 154,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "tablet_768x1024",
+      "view": "Organizer Dashboard",
+      "active": "dashboard",
+      "bodyWidth": 768,
+      "docWidth": 768,
+      "viewport": 768,
+      "overflow": false,
+      "scrollHeight": 2610,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "tablet_768x1024",
+      "view": "Event Management",
+      "active": "events",
+      "bodyWidth": 768,
+      "docWidth": 768,
+      "viewport": 768,
+      "overflow": false,
+      "scrollHeight": 1222,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "tablet_768x1024",
+      "view": "Attendee Registration",
+      "active": "attendees",
+      "bodyWidth": 768,
+      "docWidth": 768,
+      "viewport": 768,
+      "overflow": false,
+      "scrollHeight": 1024,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "tablet_768x1024",
+      "view": "Ticket Verification",
+      "active": "ticket-verification",
+      "bodyWidth": 768,
+      "docWidth": 768,
+      "viewport": 768,
+      "overflow": false,
+      "scrollHeight": 1024,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "tablet_768x1024",
+      "view": "Venue Management",
+      "active": "venues",
+      "bodyWidth": 768,
+      "docWidth": 768,
+      "viewport": 768,
+      "overflow": false,
+      "scrollHeight": 1024,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "tablet_768x1024",
+      "view": "Resource Management",
+      "active": "resources",
+      "bodyWidth": 768,
+      "docWidth": 768,
+      "viewport": 768,
+      "overflow": false,
+      "scrollHeight": 2465,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "tablet_768x1024",
+      "view": "Event Scheduling",
+      "active": "scheduling",
+      "bodyWidth": 768,
+      "docWidth": 768,
+      "viewport": 768,
+      "overflow": false,
+      "scrollHeight": 1470,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "tablet_768x1024",
+      "view": "Vendor Management",
+      "active": "vendors",
+      "bodyWidth": 768,
+      "docWidth": 768,
+      "viewport": 768,
+      "overflow": false,
+      "scrollHeight": 1268,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "tablet_768x1024",
+      "view": "Budget Management",
+      "active": "budgets",
+      "bodyWidth": 768,
+      "docWidth": 768,
+      "viewport": 768,
+      "overflow": false,
+      "scrollHeight": 1024,
+      "buttons": 144,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "tablet_768x1024",
+      "view": "Expense Management",
+      "active": "expenses",
+      "bodyWidth": 768,
+      "docWidth": 768,
+      "viewport": 768,
+      "overflow": false,
+      "scrollHeight": 1179,
+      "buttons": 148,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "tablet_768x1024",
+      "view": "Sponsorship Management",
+      "active": "sponsorships",
+      "bodyWidth": 768,
+      "docWidth": 768,
+      "viewport": 768,
+      "overflow": false,
+      "scrollHeight": 1024,
+      "buttons": 154,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "tablet_768x1024",
+      "view": "Notifications",
+      "active": "notifications",
+      "bodyWidth": 768,
+      "docWidth": 768,
+      "viewport": 768,
+      "overflow": false,
+      "scrollHeight": 1024,
+      "buttons": 154,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "tablet_768x1024",
+      "view": "Reports",
+      "active": "reports",
+      "bodyWidth": 768,
+      "docWidth": 768,
+      "viewport": 768,
+      "overflow": false,
+      "scrollHeight": 4470,
+      "buttons": 154,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "mobile_390x844",
+      "view": "Organizer Dashboard",
+      "active": "dashboard",
+      "bodyWidth": 390,
+      "docWidth": 390,
+      "viewport": 390,
+      "overflow": false,
+      "scrollHeight": 3731,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "mobile_390x844",
+      "view": "Event Management",
+      "active": "events",
+      "bodyWidth": 390,
+      "docWidth": 390,
+      "viewport": 390,
+      "overflow": false,
+      "scrollHeight": 1478,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "mobile_390x844",
+      "view": "Attendee Registration",
+      "active": "attendees",
+      "bodyWidth": 390,
+      "docWidth": 390,
+      "viewport": 390,
+      "overflow": false,
+      "scrollHeight": 1036,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "mobile_390x844",
+      "view": "Ticket Verification",
+      "active": "ticket-verification",
+      "bodyWidth": 390,
+      "docWidth": 390,
+      "viewport": 390,
+      "overflow": false,
+      "scrollHeight": 844,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "mobile_390x844",
+      "view": "Venue Management",
+      "active": "venues",
+      "bodyWidth": 390,
+      "docWidth": 390,
+      "viewport": 390,
+      "overflow": false,
+      "scrollHeight": 1128,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "mobile_390x844",
+      "view": "Resource Management",
+      "active": "resources",
+      "bodyWidth": 390,
+      "docWidth": 390,
+      "viewport": 390,
+      "overflow": false,
+      "scrollHeight": 3473,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "mobile_390x844",
+      "view": "Event Scheduling",
+      "active": "scheduling",
+      "bodyWidth": 390,
+      "docWidth": 390,
+      "viewport": 390,
+      "overflow": false,
+      "scrollHeight": 1969,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "mobile_390x844",
+      "view": "Vendor Management",
+      "active": "vendors",
+      "bodyWidth": 390,
+      "docWidth": 390,
+      "viewport": 390,
+      "overflow": false,
+      "scrollHeight": 1562,
+      "buttons": 143,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "mobile_390x844",
+      "view": "Budget Management",
+      "active": "budgets",
+      "bodyWidth": 390,
+      "docWidth": 390,
+      "viewport": 390,
+      "overflow": false,
+      "scrollHeight": 844,
+      "buttons": 144,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "mobile_390x844",
+      "view": "Expense Management",
+      "active": "expenses",
+      "bodyWidth": 390,
+      "docWidth": 390,
+      "viewport": 390,
+      "overflow": false,
+      "scrollHeight": 1814,
+      "buttons": 148,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "mobile_390x844",
+      "view": "Sponsorship Management",
+      "active": "sponsorships",
+      "bodyWidth": 390,
+      "docWidth": 390,
+      "viewport": 390,
+      "overflow": false,
+      "scrollHeight": 1469,
+      "buttons": 154,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "mobile_390x844",
+      "view": "Notifications",
+      "active": "notifications",
+      "bodyWidth": 390,
+      "docWidth": 390,
+      "viewport": 390,
+      "overflow": false,
+      "scrollHeight": 844,
+      "buttons": 154,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    },
+    {
+      "size": "mobile_390x844",
+      "view": "Reports",
+      "active": "reports",
+      "bodyWidth": 390,
+      "docWidth": 390,
+      "viewport": 390,
+      "overflow": false,
+      "scrollHeight": 5538,
+      "buttons": 154,
+      "forms": 16,
+      "tables": 27,
+      "tableWrappers": [
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": false,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        },
+        {
+          "scroll": true,
+          "container": "table-scroll"
+        }
+      ],
+      "mainOverflow": []
+    }
+  ],
+  "consoleErrors": [
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED",
+          "timestamp": 1796142677362.932,
+          "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+          "networkRequestId": "18736.14"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED",
+          "timestamp": 1796142677365.969,
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css",
+          "networkRequestId": "18736.15"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED",
+          "timestamp": 1796142677585.67,
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js",
+          "networkRequestId": "18736.16"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142677902.298,
+          "url": "http://127.0.0.1:5500/favicon.ico",
+          "networkRequestId": "18736.37"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED",
+          "timestamp": 1796142678399.827,
+          "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+          "networkRequestId": "18736.45"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED",
+          "timestamp": 1796142678399.961,
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css",
+          "networkRequestId": "18736.46"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED",
+          "timestamp": 1796142678400.766,
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js",
+          "networkRequestId": "18736.47"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED",
+          "timestamp": 1796142678973.305,
+          "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+          "networkRequestId": "18736.75"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED",
+          "timestamp": 1796142678973.414,
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css",
+          "networkRequestId": "18736.76"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED",
+          "timestamp": 1796142678974.34,
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js",
+          "networkRequestId": "18736.77"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142680151.7,
+          "url": "http://localhost:3000/api/venues",
+          "networkRequestId": "18736.106"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142680152.098,
+          "url": "http://localhost:3000/api/resources",
+          "networkRequestId": "18736.107"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142680152.437,
+          "url": "http://localhost:3000/api/resources/assignments",
+          "networkRequestId": "18736.108"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142680500.247,
+          "url": "http://localhost:3000/api/venues",
+          "networkRequestId": "18736.109"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142680500.584,
+          "url": "http://localhost:3000/api/resources",
+          "networkRequestId": "18736.110"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142680500.925,
+          "url": "http://localhost:3000/api/resources/assignments",
+          "networkRequestId": "18736.111"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142680501.221,
+          "url": "http://localhost:3000/api/venues/utilization",
+          "networkRequestId": "18736.112"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142680501.553,
+          "url": "http://localhost:3000/api/resources/utilization",
+          "networkRequestId": "18736.113"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142680502.038,
+          "url": "http://localhost:3000/api/resources/assignments",
+          "networkRequestId": "18736.114"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142680817.112,
+          "url": "http://localhost:3000/api/venues",
+          "networkRequestId": "18736.116"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142680817.43,
+          "url": "http://localhost:3000/api/resources",
+          "networkRequestId": "18736.117"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142680817.708,
+          "url": "http://localhost:3000/api/resources/assignments",
+          "networkRequestId": "18736.118"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED",
+          "timestamp": 1796142683172.248,
+          "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+          "networkRequestId": "18736.142"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED",
+          "timestamp": 1796142683172.379,
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css",
+          "networkRequestId": "18736.143"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED",
+          "timestamp": 1796142683173.283,
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js",
+          "networkRequestId": "18736.144"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142686136.567,
+          "url": "http://localhost:3000/api/venues",
+          "networkRequestId": "18736.177"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142686136.922,
+          "url": "http://localhost:3000/api/resources",
+          "networkRequestId": "18736.178"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142686137.228,
+          "url": "http://localhost:3000/api/resources/assignments",
+          "networkRequestId": "18736.179"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142686467.463,
+          "url": "http://localhost:3000/api/venues",
+          "networkRequestId": "18736.180"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142686467.836,
+          "url": "http://localhost:3000/api/resources",
+          "networkRequestId": "18736.181"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142686468.089,
+          "url": "http://localhost:3000/api/resources/assignments",
+          "networkRequestId": "18736.182"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142686468.327,
+          "url": "http://localhost:3000/api/venues/utilization",
+          "networkRequestId": "18736.183"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142686468.565,
+          "url": "http://localhost:3000/api/resources/utilization",
+          "networkRequestId": "18736.184"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142686469.091,
+          "url": "http://localhost:3000/api/resources/assignments",
+          "networkRequestId": "18736.185"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142686793.001,
+          "url": "http://localhost:3000/api/venues",
+          "networkRequestId": "18736.187"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142686793.441,
+          "url": "http://localhost:3000/api/resources",
+          "networkRequestId": "18736.188"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "timestamp": 1796142686793.708,
+          "url": "http://localhost:3000/api/resources/assignments",
+          "networkRequestId": "18736.189"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED",
+          "timestamp": 1796142689755.454,
+          "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+          "networkRequestId": "18736.220"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED",
+          "timestamp": 1796142689755.587,
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css",
+          "networkRequestId": "18736.221"
+        }
+      }
+    },
+    {
+      "method": "Log.entryAdded",
+      "params": {
+        "entry": {
+          "source": "network",
+          "level": "error",
+          "text": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED",
+          "timestamp": 1796142689756.652,
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js",
+          "networkRequestId": "18736.222"
+        }
+      }
+    }
+  ],
+  "screenshots": "C:\\Users\\mdtak\\Downloads\\EventSphere_Milestone3_Backend_Fix\\test-results\\responsive"
+}

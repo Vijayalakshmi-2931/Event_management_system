@@ -1,0 +1,662 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventSphere | Event Management</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-icon"><i class="fa-regular fa-calendar-days"></i></span><span>Event<span class="brand-blue">Sphere</span></span></a>
+      <nav class="nav-menu">
+        <a class="nav-link active" href="#dashboard" data-page="dashboard"><i class="fa-solid fa-house"></i>Dashboard</a>
+        <a class="nav-link" href="#events" data-page="events"><i class="fa-regular fa-calendar"></i>Events</a>
+        <a class="nav-link" href="#venues" data-page="venues"><i class="fa-solid fa-location-dot"></i>Venues</a>
+        <a class="nav-link" href="#resources" data-page="resources"><i class="fa-solid fa-cube"></i>Resources</a>
+        <a class="nav-link" href="#scheduling" data-page="scheduling"><i class="fa-solid fa-clock"></i>Scheduling</a>
+        <a class="nav-link" href="#reports" data-page="reports"><i class="fa-solid fa-chart-column"></i>Reports</a>
+        <a class="nav-link" href="#forecasting" data-page="forecasting"><i class="fa-solid fa-wand-magic-sparkles"></i>Forecasting</a>
+        <a class="nav-link" href="#budgets" data-page="budgets"><i class="fa-solid fa-wallet"></i>Budget Management</a>
+        <a class="nav-link" href="#expenses" data-page="expenses"><i class="fa-solid fa-receipt"></i>Expense Management</a>
+        <a class="nav-link" href="#sponsorships" data-page="sponsorships"><i class="fa-solid fa-hand-holding-dollar"></i>Sponsorships</a>
+        <a class="nav-link" href="#notifications" data-page="notifications"><i class="fa-regular fa-bell"></i>Notifications</a>
+        <a class="nav-link" href="#attendees" data-page="attendees"><i class="fa-solid fa-users"></i>Attendees</a>
+        <a class="nav-link" href="#tickets" data-page="tickets"><i class="fa-solid fa-ticket"></i>Digital Tickets</a>
+        <a class="nav-link" href="#ticket-verification" data-page="ticket-verification"><i class="fa-solid fa-circle-check"></i>Ticket Verification</a>
+        <a class="nav-link" href="#attendance" data-page="attendance"><i class="fa-solid fa-clipboard-check"></i>Attendance</a>
+        <a class="nav-link" href="#vendors" data-page="vendors"><i class="fa-solid fa-handshake"></i>Vendors</a>
+      </nav>
+      <a class="nav-link settings" href="#settings" data-placeholder="Settings"><i class="fa-solid fa-gear"></i>Settings</a>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input id="searchInput" type="search" placeholder="Search events..." aria-label="Search events or venues"></div>
+        <div class="top-actions"><button id="notificationsButton" class="icon-button" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="notification-dot"></span></button><span class="avatar">A</span><span class="admin-name">Admin</span><i class="fa-solid fa-chevron-down tiny-chevron"></i></div>
+      </header>
+
+      <section class="page-content">
+        <div class="page-heading"><div><h1 id="pageTitle">Event Management</h1><p id="pageSubtitle">Create, view and manage your events efficiently.</p></div></div>
+
+        <section id="organizerDashboardView" class="hidden" aria-label="Organizer dashboard">
+          <div class="dashboard-toolbar"><p id="dashboardDataStatus" role="status" aria-live="polite">Loading organizer data…</p><button type="button" id="refreshDashboardButton" class="secondary-button"><i class="fa-solid fa-rotate"></i> Refresh</button></div>
+          <p id="dashboardError" class="dashboard-error" role="alert" aria-live="polite"></p>
+          <section class="stats-grid dashboard-kpi-grid" aria-label="Analytics summary">
+            <article class="stat-card stat-blue"><div class="stat-icon"><i class="fa-regular fa-calendar-days"></i></div><div><span>Total Events</span><strong id="dashboardTotalEvents">Loading…</strong></div></article>
+            <article class="stat-card stat-green"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><div><span>Registered Attendees</span><strong id="dashboardTotalAttendees">Loading…</strong><small id="dashboardAttendeeBreakdown">Active — · Cancelled —</small></div></article>
+            <article class="stat-card stat-purple"><div class="stat-icon"><i class="fa-regular fa-calendar-check"></i></div><div><span>Completed Events</span><strong id="dashboardCompletedEvents">Loading…</strong></div></article>
+            <article class="stat-card stat-blue"><div class="stat-icon"><i class="fa-regular fa-calendar"></i></div><div><span>Upcoming Events</span><strong id="dashboardUpcomingEvents">Loading…</strong></div></article>
+            <article class="stat-card stat-purple"><div class="stat-icon"><i class="fa-solid fa-wallet"></i></div><div><span>Total Budget</span><strong id="dashboardTotalBudget">Loading…</strong></div></article>
+            <article class="stat-card stat-orange"><div class="stat-icon"><i class="fa-solid fa-receipt"></i></div><div><span>Total Expenses</span><strong id="dashboardActualExpenses">Loading…</strong></div></article>
+            <article class="stat-card stat-green"><div class="stat-icon"><i class="fa-solid fa-scale-balanced"></i></div><div><span>Remaining Budget</span><strong id="dashboardRemainingBudget">Loading…</strong><small>Across events with an assigned budget</small></div></article>
+            <article class="stat-card stat-blue"><div class="stat-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div><div><span>Sponsorship Revenue Received</span><strong id="dashboardSponsorshipRevenue">Loading…</strong><small id="dashboardPledgedAmount">Pledged —</small></div></article>
+          </section>
+
+          <section class="analytics-chart-grid" aria-label="EventSphere analytics charts">
+            <article class="panel dashboard-panel analytics-chart-panel"><div class="panel-header"><div><h2>Event Statistics</h2><p class="dashboard-caption">Events grouped by date status</p></div></div><div id="analyticsEventChart" class="analytics-chart" role="status" aria-live="polite">Loading chart…</div></article>
+            <article class="panel dashboard-panel analytics-chart-panel"><div class="panel-header"><div><h2>Attendee Registrations</h2><p class="dashboard-caption">Registrations recorded by date</p></div></div><div id="analyticsAttendeeChart" class="analytics-chart" role="status" aria-live="polite">Loading chart…</div></article>
+            <article class="panel dashboard-panel analytics-chart-panel"><div class="panel-header"><div><h2>Budget Utilization</h2><p class="dashboard-caption">Recorded expense versus assigned event budget</p></div></div><div id="analyticsBudgetChart" class="analytics-chart" role="status" aria-live="polite">Loading chart…</div></article>
+            <article class="panel dashboard-panel analytics-chart-panel"><div class="panel-header"><div><h2>Event Category Distribution</h2><p class="dashboard-caption">Events grouped by event type</p></div></div><div id="analyticsCategoryChart" class="analytics-chart" role="status" aria-live="polite">Loading chart…</div></article>
+          </section>
+
+          <section class="panel events-panel dashboard-panel" aria-labelledby="dashboardBudgetTitle">
+            <div class="panel-header"><div><h2 id="dashboardBudgetTitle">Budget and Expense Overview</h2><p class="dashboard-caption">Actual expense totals and utilization use the backend’s per-event budget summary.</p></div><button type="button" class="secondary-button" data-dashboard-go="budgets">Manage Budgets</button></div>
+            <div class="table-scroll"><table class="dashboard-table dashboard-budget-table"><thead><tr><th>Event</th><th>Budget</th><th>Actual Expenses</th><th>Remaining</th><th>Utilization</th></tr></thead><tbody id="dashboardBudgetRows"><tr><td colspan="5" class="dashboard-empty">Loading event budgets…</td></tr></tbody></table></div>
+          </section>
+
+          <div class="dashboard-lower-grid">
+            <section class="panel events-panel dashboard-panel" aria-labelledby="dashboardSponsorshipTitle">
+              <div class="panel-header"><div><h2 id="dashboardSponsorshipTitle">Sponsorship Overview</h2><p class="dashboard-caption">Received revenue is paid; pledged amounts are shown separately.</p></div></div>
+              <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Event</th><th>Received</th><th>Pledged</th><th>Sponsors</th></tr></thead><tbody id="dashboardSponsorshipRows"><tr><td colspan="4" class="dashboard-empty">Loading sponsorships…</td></tr></tbody></table></div>
+            </section>
+
+            <section class="panel events-panel dashboard-panel" aria-labelledby="dashboardApprovalTitle">
+              <div class="panel-header"><div><h2 id="dashboardApprovalTitle">Expense Approvals</h2><p class="dashboard-caption">Amounts are grouped by each event’s budget currency.</p></div><button type="button" class="secondary-button" data-dashboard-go="expenses">Review Expenses</button></div>
+              <div class="dashboard-approval-grid" id="dashboardApprovalRows"><article class="dashboard-empty">Loading approval summary…</article></div>
+              <p class="dashboard-pending-note" id="dashboardPendingNote"></p>
+            </section>
+          </div>
+
+          <section class="panel events-panel dashboard-panel" aria-labelledby="dashboardEventTitle">
+            <div class="panel-header"><div><h2 id="dashboardEventTitle">Events and Attendee Overview</h2><p class="dashboard-caption">Attendee counts are from registration records, including cancellation history.</p></div><div class="dashboard-actions"><button type="button" class="secondary-button" data-dashboard-go="events">View Events</button><button type="button" class="secondary-button" data-dashboard-go="attendees">View Attendees</button></div></div>
+            <div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Event</th><th>Date</th><th>Schedule</th><th>Status by Date</th><th>Registered</th><th>Active</th></tr></thead><tbody id="dashboardEventRows"><tr><td colspan="6" class="dashboard-empty">Loading events…</td></tr></tbody></table></div>
+          </section>
+        </section>
+
+        <section class="stats-grid" id="eventStats">
+          <article class="stat-card stat-blue"><div class="stat-icon"><i class="fa-regular fa-calendar-days"></i></div><div><span>Total Events</span><strong id="totalEvents">0</strong></div></article>
+          <article class="stat-card stat-green"><div class="stat-icon"><i class="fa-regular fa-calendar-check"></i></div><div><span>Upcoming Events</span><strong id="upcomingEvents">0</strong></div></article>
+          <article class="stat-card stat-purple"><div class="stat-icon"><i class="fa-solid fa-location-dot"></i></div><div><span>Available Venues</span><strong id="eventAvailableVenues">0</strong></div></article>
+          <article class="stat-card stat-orange"><div class="stat-icon"><i class="fa-solid fa-cube"></i></div><div><span>Resources</span><strong id="eventResourceCount">0</strong></div></article>
+        </section>
+
+        <section class="panel events-panel" id="events">
+          <div class="panel-header"><h2>All Events</h2><button id="addEventBtn" class="primary-button"><i class="fa-solid fa-plus"></i> Add Event</button></div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Event ID</th><th>Event Name</th><th>Type</th><th>Date</th><th>Venue</th><th>Expected Attendees</th><th>Budget (₹)</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="eventsTable"></tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span id="tableSummary">Showing 1 to 5 of 5 events</span><div class="pagination"><button id="prevPage" aria-label="Previous page"><i class="fa-solid fa-chevron-left"></i></button><span class="page-number" aria-current="page">1</span><button id="nextPage" aria-label="Next page"><i class="fa-solid fa-chevron-right"></i></button></div></div>
+        </section>
+
+        <section class="forms-grid" id="eventForms">
+          <article class="panel form-panel" id="addPanel">
+            <div class="panel-header"><h2>Add Event</h2><button class="close-button" data-close="addPanel" aria-label="Close add form"><i class="fa-solid fa-xmark"></i></button></div>
+            <form id="addForm" class="event-form" novalidate>
+              <div class="form-grid">
+                <label>Event Name <em>*</em><input name="name" placeholder="Enter event name" required></label>
+                <label>Event Type <em>*</em><select name="type" required><option value="">Select event type</option><option>Conference</option><option>Workshop</option><option>Concert</option><option>Corporate</option><option>Seminar</option><option>Meetup</option><option>Webinar</option></select></label>
+                <label>Event Date <em>*</em><input name="date" type="date" required></label>
+                <label>Start Time <em>*</em><input name="startTime" type="time" required></label>
+                <label>End Time <em>*</em><input name="endTime" type="time" required></label>
+                <label>Venue <em>*</em><select name="venueId" required class="venue-select"><option value="">Select venue</option></select></label>
+                <label class="full-width venue-selection-info" aria-live="polite">Select a venue to see its capacity and daily cost.</label>
+                <label>Expected Attendees <em>*</em><input name="attendees" type="number" min="0" step="1" placeholder="Enter expected attendees" required></label>
+                <label>Budget (₹) <em>*</em><input name="budget" type="number" min="0" placeholder="Enter budget" required></label>
+                <label>Status <em>*</em><select name="status" required><option>Planned</option><option>Active</option><option>Completed</option><option>Cancelled</option></select></label>
+                <label class="full-width">Description<textarea name="description" rows="3" placeholder="Enter event description..." required></textarea></label>
+              </div>
+              <p class="form-error" role="alert" aria-live="polite"></p><div class="form-actions"><button type="reset" class="secondary-button">Cancel</button><button type="submit" class="primary-button">Save Event</button></div>
+            </form>
+          </article>
+
+          <article class="panel form-panel" id="editPanel">
+            <div class="panel-header"><h2>Edit Event</h2><button class="close-button" data-close="editPanel" aria-label="Close edit form"><i class="fa-solid fa-xmark"></i></button></div>
+            <form id="editForm" class="event-form" novalidate>
+              <input type="hidden" name="id">
+              <div class="form-grid">
+                <label>Event Name <em>*</em><input name="name" placeholder="Event name" required></label>
+                <label>Event Type <em>*</em><select name="type" required><option>Conference</option><option>Workshop</option><option>Concert</option><option>Corporate</option><option>Seminar</option><option>Meetup</option><option>Webinar</option></select></label>
+                <label>Event Date <em>*</em><input name="date" type="date" required></label>
+                <label>Start Time <em>*</em><input name="startTime" type="time" required></label>
+                <label>End Time <em>*</em><input name="endTime" type="time" required></label>
+                <label>Venue <em>*</em><select name="venueId" required class="venue-select"><option value="">Select venue</option></select></label>
+                <label class="full-width venue-selection-info" aria-live="polite">Select a venue to see its capacity and daily cost.</label>
+                <label>Expected Attendees <em>*</em><input name="attendees" type="number" min="0" step="1" required></label>
+                <label>Budget (₹) <em>*</em><input name="budget" type="number" min="0" required></label>
+                <label>Status <em>*</em><select name="status" required><option>Planned</option><option>Active</option><option>Completed</option><option>Cancelled</option></select></label>
+                <label class="full-width">Description<textarea name="description" rows="3" placeholder="Enter event description..." required></textarea></label>
+              </div>
+              <p class="form-error" role="alert" aria-live="polite"></p><div class="form-actions"><button type="button" id="cancelEdit" class="secondary-button">Cancel</button><button type="submit" class="primary-button">Update Event</button></div>
+            </form>
+          </article>
+        </section>
+
+        <section id="attendeesView" class="hidden">
+          <article class="panel form-panel attendee-registration-panel">
+            <div class="panel-header"><div><h2>Attendee Registration</h2><p class="panel-description">Register a guest for one of your events.</p></div></div>
+            <form id="attendeeForm" class="event-form" novalidate>
+              <div class="form-grid">
+                <label><span class="attendee-field-title">Full Name <em>*</em></span><input name="fullName" type="text" autocomplete="name" placeholder="Enter full name" aria-describedby="attendeeFullNameError" required><small class="field-error" id="attendeeFullNameError" data-error-for="fullName" aria-live="polite"></small></label>
+                <label><span class="attendee-field-title">Email Address <em>*</em></span><input name="email" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="attendeeEmailError" required><small class="field-error" id="attendeeEmailError" data-error-for="email" aria-live="polite"></small></label>
+                <label><span class="attendee-field-title">Phone Number <em>*</em></span><input name="phone" type="tel" autocomplete="tel" placeholder="Enter phone number" aria-describedby="attendeePhoneError" required><small class="field-error" id="attendeePhoneError" data-error-for="phone" aria-live="polite"></small></label>
+                <label><span class="attendee-field-title">Event Selection <em>*</em></span><select name="eventId" aria-describedby="attendeeEventError" required><option value="">Select an event</option></select><small class="field-error" id="attendeeEventError" data-error-for="eventId" aria-live="polite"></small></label>
+                <label><span class="attendee-field-title">Attendee Category <em>*</em></span><select name="category" aria-describedby="attendeeCategoryError" required><option value="">Select a category</option><option>General</option><option>VIP</option><option>Guest</option><option>Speaker</option><option>Sponsor</option><option>Volunteer</option></select><small class="field-error" id="attendeeCategoryError" data-error-for="category" aria-live="polite"></small></label>
+                <label><span class="attendee-field-title">Registration Date <em>*</em></span><input name="registrationDate" type="date" aria-describedby="attendeeDateError" required><small class="field-error" id="attendeeDateError" data-error-for="registrationDate" aria-live="polite"></small></label>
+                <label class="full-width">Additional Notes <span class="optional-label">Optional</span><textarea name="notes" rows="4" placeholder="Add any relevant details"></textarea></label>
+              </div>
+              <p id="attendeeFormMessage" class="form-error" role="alert" aria-live="polite"></p>
+              <div class="form-actions"><button type="reset" class="secondary-button">Reset</button><button type="submit" class="primary-button">Register Attendee</button></div>
+            </form>
+          </article>
+          <section class="panel events-panel attendee-list-panel" aria-labelledby="attendeeListTitle">
+            <div class="panel-header attendee-list-heading"><div><h2 id="attendeeListTitle">Registered Attendees</h2><p class="attendee-total"><strong id="attendeeTotalCount">0</strong> registered</p></div></div>
+            <div class="attendee-list-filters">
+              <label for="attendeeSearchInput">Search attendees<input id="attendeeSearchInput" type="search" placeholder="Search by name or email" autocomplete="off"></label>
+              <label for="attendeeEventFilter">Event<select id="attendeeEventFilter"><option value="all">All events</option></select></label>
+            </div>
+            <p id="attendeeActionMessage" class="form-error attendee-action-message" role="status" aria-live="polite"></p>
+            <div class="table-scroll"><table class="attendee-table"><thead><tr><th>Registration ID</th><th>Full Name</th><th>Email Address</th><th>Phone Number</th><th>Event Name</th><th>Attendee Category</th><th>Registration Date</th><th>Registration Status</th><th>Actions</th></tr></thead><tbody id="attendeeTable"></tbody></table></div>
+            <div class="table-footer"><span id="attendeeListSummary">Showing 0 registrations</span></div>
+          </section>
+        </section>
+
+        <section id="ticketsView" class="hidden">
+          <section class="panel events-panel ticket-list-panel" aria-labelledby="ticketsHeading">
+            <div class="panel-header"><div><h2 id="ticketsHeading">Digital Tickets</h2><p class="attendee-total"><strong id="ticketTotalCount">0</strong> tickets</p></div></div>
+            <div id="digitalTicketsGrid" class="ticket-grid" aria-live="polite"></div>
+            <div class="table-footer"><span id="ticketTableSummary">Showing 0 tickets</span></div>
+          </section>
+        </section>
+
+        <section id="ticketVerificationView" class="hidden">
+          <article class="panel ticket-verification-panel" aria-labelledby="ticketVerificationHeading">
+            <div class="panel-header"><div><h2 id="ticketVerificationHeading">Ticket Verification</h2><p class="panel-description">Check that a ticket is saved and linked to a registered attendee.</p></div></div>
+            <form id="ticketVerificationForm" class="event-form" novalidate>
+              <div class="ticket-verification-row">
+                <label for="ticketVerificationId">Ticket ID<input id="ticketVerificationId" name="ticketId" type="text" autocomplete="off" autocapitalize="characters" placeholder="Enter or paste a ticket ID, e.g. EVT1001"></label>
+                <div class="ticket-verification-actions"><button type="submit" class="primary-button"><i class="fa-solid fa-circle-check"></i> Verify Ticket</button><button id="clearTicketVerification" type="button" class="secondary-button">Clear</button></div>
+              </div>
+              <p id="ticketVerificationMessage" class="verification-message" role="status" aria-live="polite"></p>
+            </form>
+            <article id="ticketVerificationResult" class="verification-result hidden" aria-live="polite">
+              <div class="verification-result-heading"><h3>Ticket Details</h3><span id="verifiedTicketStatus" class="verification-valid-status">Valid</span></div>
+              <dl class="verification-details">
+                <div><dt>Ticket ID</dt><dd id="verifiedTicketId"></dd></div>
+                <div><dt>Attendee Name</dt><dd id="verifiedAttendeeName"></dd></div>
+                <div><dt>Event Name</dt><dd id="verifiedEventName"></dd></div>
+                <div><dt>Attendee Category</dt><dd id="verifiedAttendeeCategory"></dd></div>
+                <div id="verifiedRegistrationDateRow" class="hidden"><dt>Registration Date</dt><dd id="verifiedRegistrationDate"></dd></div>
+              </dl>
+            </article>
+          </article>
+        </section>
+
+        <section id="attendanceView" class="hidden">
+          <section class="stats-grid attendance-stats-grid">
+            <article class="stat-card stat-blue"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><div><span>Total Registrations</span><strong id="totalRegistrationCount">0</strong></div></article>
+            <article class="stat-card stat-blue"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><div><span>Active Registrations</span><strong id="activeRegistrationCount">0</strong></div></article>
+            <article class="stat-card stat-green"><div class="stat-icon"><i class="fa-solid fa-user-check"></i></div><div><span>Checked In</span><strong id="attendanceTotalCount">0</strong></div></article>
+            <article class="stat-card stat-orange"><div class="stat-icon"><i class="fa-solid fa-user-clock"></i></div><div><span>Absent</span><strong id="absentAttendeeCount">0</strong></div></article>
+            <article class="stat-card stat-purple"><div class="stat-icon"><i class="fa-solid fa-ban"></i></div><div><span>Cancelled</span><strong id="cancelledRegistrationCount">0</strong></div></article>
+            <article class="stat-card stat-blue"><div class="stat-icon"><i class="fa-solid fa-chart-pie"></i></div><div><span>Attendance Rate</span><strong id="attendanceRate">0%</strong></div></article>
+          </section>
+          <article class="panel ticket-verification-panel attendance-checkin-panel" aria-labelledby="attendanceHeading">
+            <div class="panel-header"><div><h2 id="attendanceHeading">Attendee Check-In</h2><p class="panel-description">Enter the ticket ID to record an attendee as present.</p></div></div>
+            <form id="attendanceCheckInForm" class="event-form" novalidate>
+              <div class="ticket-verification-row">
+                <label for="attendanceTicketId">Ticket ID<input id="attendanceTicketId" name="ticketId" type="text" autocomplete="off" autocapitalize="characters" placeholder="Enter or paste a ticket ID, e.g. EVT1001" aria-describedby="attendanceCheckInMessage"></label>
+                <div class="ticket-verification-actions"><button type="submit" class="primary-button"><i class="fa-solid fa-user-check"></i> Check In</button><button id="clearAttendanceCheckIn" type="button" class="secondary-button">Clear</button></div>
+              </div>
+              <p id="attendanceCheckInMessage" class="verification-message attendance-checkin-message" role="status" aria-live="polite"></p>
+            </form>
+          </article>
+          <section class="panel events-panel attendance-list-panel" aria-labelledby="attendanceListTitle">
+            <div class="panel-header"><div><h2 id="attendanceListTitle">Checked-In Attendees</h2><p class="attendee-total"><strong id="attendanceListCount">0</strong> present</p></div></div>
+            <div class="table-scroll"><table class="attendance-table"><thead><tr><th>Ticket ID</th><th>Attendee Name</th><th>Event Name</th><th>Check-In Date</th><th>Check-In Time</th><th>Attendance Status</th></tr></thead><tbody id="attendanceTable"></tbody></table></div>
+            <div class="table-footer"><span id="attendanceListSummary">Showing 0 check-ins</span></div>
+          </section>
+        </section>
+
+        <section id="vendorsView" class="hidden">
+          <article class="panel form-panel vendor-registration-panel">
+            <div class="panel-header"><div><h2>Vendor Registration</h2><p class="panel-description">Register a service provider for EventSphere.</p></div></div>
+            <form id="vendorForm" class="event-form" novalidate>
+              <div class="form-grid">
+                <label><span>Company Name <em>*</em></span><input name="companyName" type="text" autocomplete="organization" placeholder="Enter company name" aria-describedby="vendorCompanyNameError" data-vendor-field required><small class="vendor-field-error" id="vendorCompanyNameError" data-error-for="companyName" aria-live="polite"></small></label>
+                <label><span>Contact Person Name <em>*</em></span><input name="contactPerson" type="text" autocomplete="name" placeholder="Enter contact person name" aria-describedby="vendorContactPersonError" data-vendor-field required><small class="vendor-field-error" id="vendorContactPersonError" data-error-for="contactPerson" aria-live="polite"></small></label>
+                <label><span>Email Address <em>*</em></span><input name="email" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="vendorEmailError" data-vendor-field required><small class="vendor-field-error" id="vendorEmailError" data-error-for="email" aria-live="polite"></small></label>
+                <label><span>Phone Number <em>*</em></span><input name="phone" type="tel" autocomplete="tel" placeholder="Enter phone number" aria-describedby="vendorPhoneError" data-vendor-field required><small class="vendor-field-error" id="vendorPhoneError" data-error-for="phone" aria-live="polite"></small></label>
+                <label><span>Service Category <em>*</em></span><select name="serviceCategory" aria-describedby="vendorServiceCategoryError" data-vendor-field required><option value="">Select a service category</option><option>Catering</option><option>Decoration</option><option>Photography</option><option>Sound Systems</option><option>Other</option></select><small class="vendor-field-error" id="vendorServiceCategoryError" data-error-for="serviceCategory" aria-live="polite"></small></label>
+                <label><span>Contract Status <em>*</em></span><select name="contractStatus" aria-describedby="vendorContractStatusError" data-vendor-field required><option value="">Select a contract status</option><option>Pending</option><option>Active</option><option>Completed</option></select><small class="vendor-field-error" id="vendorContractStatusError" data-error-for="contractStatus" aria-live="polite"></small></label>
+                <label>Contract Start Date <input name="contractStartDate" type="date" aria-describedby="vendorContractStartDateError" data-vendor-field><small class="vendor-field-error" id="vendorContractStartDateError" data-error-for="contractStartDate" aria-live="polite"></small></label>
+                <label>Contract End Date <input name="contractEndDate" type="date" aria-describedby="vendorContractEndDateError" data-vendor-field><small class="vendor-field-error" id="vendorContractEndDateError" data-error-for="contractEndDate" aria-live="polite"></small></label>
+                <label class="full-width">Additional Notes <span class="optional-label">Optional</span><textarea name="notes" rows="4" placeholder="Add any relevant details"></textarea></label>
+              </div>
+              <p id="vendorFormMessage" class="form-error" role="status" aria-live="polite"></p>
+              <div class="form-actions"><button type="button" id="cancelVendorForm" class="secondary-button">Cancel</button><button type="reset" class="secondary-button">Reset</button><button type="submit" id="registerVendorButton" class="primary-button">Register Vendor</button></div>
+            </form>
+          </article>
+          <section class="panel events-panel vendor-list-panel" aria-labelledby="vendorsListTitle">
+            <div class="panel-header"><div><h2 id="vendorsListTitle">Registered Vendors</h2><p class="attendee-total"><strong id="vendorTotalCount">0</strong> vendors</p></div></div>
+            <div class="table-scroll"><table class="vendor-table"><thead><tr><th>Vendor ID</th><th>Company Name</th><th>Contact Person</th><th>Email</th><th>Phone</th><th>Service Category</th><th>Contract Status</th><th>Registration Date</th><th>Actions</th></tr></thead><tbody id="vendorsTable"></tbody></table></div>
+            <div class="table-footer"><span id="vendorsListSummary">Showing 0 vendors</span></div>
+          </section>
+          <article class="panel form-panel vendor-assignment-panel">
+            <div class="panel-header"><div><h2>Assign Vendor to Event</h2><p class="panel-description">Link an existing vendor to an existing event.</p></div></div>
+            <form id="vendorAssignmentForm" class="event-form" novalidate>
+              <div class="form-grid">
+                <label><span>Vendor <em>*</em></span><select name="vendorId" aria-describedby="vendorAssignmentVendorError" required><option value="">Select a vendor</option></select><small class="vendor-field-error" id="vendorAssignmentVendorError" data-error-for="vendorId" aria-live="polite"></small></label>
+                <label><span>Event <em>*</em></span><select name="eventId" aria-describedby="vendorAssignmentEventError" required><option value="">Select an event</option></select><small class="vendor-field-error" id="vendorAssignmentEventError" data-error-for="eventId" aria-live="polite"></small></label>
+                <label class="full-width">Assignment Notes <span class="optional-label">Optional</span><textarea name="notes" rows="3" placeholder="Add assignment details"></textarea></label>
+              </div>
+              <p id="vendorAssignmentMessage" class="form-error" role="status" aria-live="polite"></p>
+              <div class="form-actions"><button type="button" id="cancelVendorAssignment" class="secondary-button">Cancel</button><button type="reset" class="secondary-button">Reset</button><button type="submit" id="assignVendorButton" class="primary-button">Assign Vendor</button></div>
+            </form>
+          </article>
+          <section class="panel events-panel vendor-assignment-list-panel" aria-labelledby="vendorAssignmentsTitle">
+            <div class="panel-header"><div><h2 id="vendorAssignmentsTitle">Vendor Assignments</h2><p class="attendee-total"><strong id="vendorAssignmentTotalCount">0</strong> assignments</p></div></div>
+            <div class="table-scroll"><table class="vendor-assignment-table"><thead><tr><th>Assignment ID</th><th>Vendor Company Name</th><th>Service Category</th><th>Event Name</th><th>Event Date</th><th>Contract Status</th><th>Assignment Notes</th><th>Assignment Date</th><th>Actions</th></tr></thead><tbody id="vendorAssignmentsTable"></tbody></table></div>
+            <div class="table-footer"><span id="vendorAssignmentsSummary">Showing 0 assignments</span></div>
+          </section>
+        </section>
+
+        <section id="resourcesView" class="hidden">
+          <section class="stats-grid resource-stats-grid">
+            <article class="stat-card stat-blue"><div class="stat-icon"><i class="fa-solid fa-cubes-stacked"></i></div><div><span>Total Resources</span><strong id="totalResources">0</strong></div></article>
+            <article class="stat-card stat-green"><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div><div><span>Available</span><strong id="availableResources">0</strong></div></article>
+            <article class="stat-card stat-orange"><div class="stat-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></div><div><span>In Use</span><strong id="inUseResources">0</strong></div></article>
+            <article class="stat-card stat-purple"><div class="stat-icon"><i class="fa-solid fa-ban"></i></div><div><span>Unavailable</span><strong id="unavailableResources">0</strong></div></article>
+          </section>
+          <section id="resourceUtilizationDashboard" class="resource-utilization-dashboard" aria-labelledby="resourceUtilizationTitle">
+            <div class="resource-dashboard-heading"><div><h2 id="resourceUtilizationTitle">Resource Utilization</h2><p>Venue and inventory usage from the EventSphere backend.</p></div><div class="resource-dashboard-filters"><label>Date from <input id="resourceUtilFrom" type="date"></label><label>Date to <input id="resourceUtilTo" type="date"></label><label>Event <select id="resourceUtilEventFilter"><option value="all">All events</option></select></label><button type="button" id="refreshResourceUtilization" class="secondary-button">Refresh</button></div></div>
+            <p id="resourceUtilizationStatus" class="resource-util-status" role="status" aria-live="polite">Loading utilization data…</p>
+            <p id="resourceUtilizationError" class="resource-util-error" role="alert" aria-live="polite"></p>
+            <section class="stats-grid resource-util-summary" aria-label="Utilization summary">
+              <article class="stat-card stat-blue"><div class="stat-icon"><i class="fa-solid fa-location-dot"></i></div><div><span>Total Venues</span><strong id="utilTotalVenues">—</strong></div></article>
+              <article class="stat-card stat-green"><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div><div><span>Available Venues</span><strong id="utilAvailableVenues">—</strong></div></article>
+              <article class="stat-card stat-purple"><div class="stat-icon"><i class="fa-solid fa-cubes-stacked"></i></div><div><span>Total Resources</span><strong id="utilTotalResources">—</strong></div></article>
+              <article class="stat-card stat-green"><div class="stat-icon"><i class="fa-solid fa-boxes-stacked"></i></div><div><span>Available Resources</span><strong id="utilAvailableResources">—</strong></div></article>
+              <article class="stat-card stat-orange"><div class="stat-icon"><i class="fa-solid fa-box-open"></i></div><div><span>Unused Resources</span><strong id="utilUnusedResources">—</strong></div></article>
+              <article class="stat-card stat-red"><div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div><div><span>Booking Conflicts</span><strong id="utilConflictingResources">—</strong></div></article>
+            </section>
+            <section class="resource-util-chart-grid" aria-label="Resource utilization charts">
+              <article class="panel resource-util-panel"><div class="panel-header"><div><h3>Venue Utilization</h3><small>Booked calendar time by venue</small></div></div><div id="venueUtilizationChart" class="resource-util-chart" role="status" aria-live="polite"></div></article>
+              <article class="panel resource-util-panel"><div class="panel-header"><div><h3>Equipment and Resource Utilization</h3><small>Peak assigned inventory by resource</small></div></div><div id="equipmentUtilizationChart" class="resource-util-chart" role="status" aria-live="polite"></div></article>
+              <article class="panel resource-util-panel"><div class="panel-header"><div><h3>Available versus Assigned</h3><small>Inventory counts at peak assigned usage</small></div></div><div id="resourceAvailabilityChart" class="resource-util-chart" role="status" aria-live="polite"></div></article>
+              <article class="panel resource-util-panel"><div class="panel-header"><div><h3>Utilization Across Events</h3><small>Peak share of inventory used per event and resource</small></div></div><div id="eventResourceUtilizationChart" class="resource-util-chart" role="status" aria-live="polite"></div></article>
+            </section>
+            <section class="resource-util-detail-grid">
+              <article class="panel"><div class="panel-header"><div><h3>Recommendations</h3><small id="utilRecommendationSubtitle">Choose an event to review current availability.</small></div></div><div id="resourceUtilRecommendations" class="resource-util-recommendations" aria-live="polite"></div></article>
+              <article class="panel"><div class="panel-header"><div><h3>Unavailable, Unused, or Conflicting Resources</h3><small>Filtered by the selected date range and event.</small></div></div><div class="table-scroll"><table><thead><tr><th>Resource</th><th>Category</th><th>State</th><th>Assigned / Total</th><th>Relevant events</th><th>Reason</th></tr></thead><tbody id="resourceUtilAttentionRows"></tbody></table></div><div class="table-footer"><span id="resourceUtilAttentionSummary">Loading records…</span></div></article>
+            </section>
+          </section>
+          <section class="panel events-panel" id="resources">
+            <div class="panel-header resource-toolbar"><h2>Resource Inventory</h2><label class="resource-filter">Type <select id="resourceTypeFilter"><option value="all">All types</option><option>Equipment</option><option>Audio-Visual</option><option>Furniture</option><option>Staff</option><option>Transportation</option></select></label><label class="resource-filter">Availability <select id="resourceAvailabilityFilter"><option value="all">All resources</option><option value="available">Available</option><option value="in-use">In Use</option><option value="unavailable">Unavailable</option></select></label><button id="addResourceBtn" class="primary-button"><i class="fa-solid fa-plus"></i> Add Resource</button></div>
+            <div class="table-scroll"><table><thead><tr><th>Resource ID</th><th>Resource Name</th><th>Type</th><th>Total Quantity</th><th>Allocated Quantity</th><th>Available Quantity</th><th>Status</th><th>Actions</th></tr></thead><tbody id="resourcesTable"></tbody></table></div>
+            <div class="table-footer"><span id="resourceTableSummary">Showing 0 resources</span><div class="pagination"><button id="prevResourcePage" aria-label="Previous resources page"><i class="fa-solid fa-chevron-left"></i></button><span id="resourcePageNumber" class="page-number" aria-current="page">1</span><button id="nextResourcePage" aria-label="Next resources page"><i class="fa-solid fa-chevron-right"></i></button></div></div>
+          </section>
+          <section class="forms-grid resource-forms-grid">
+            <article class="panel form-panel" id="addResourcePanel"><div class="panel-header"><h2>Add Resource</h2><button class="close-button" data-close-resource="addResourcePanel" aria-label="Close add resource form"><i class="fa-solid fa-xmark"></i></button></div>
+              <form id="addResourceForm" class="event-form" novalidate><div class="form-grid">
+                <label>Resource Name <em>*</em><input name="name" required placeholder="Enter resource name"></label>
+                <label>Resource Type <em>*</em><select name="type" required><option value="">Select type</option><option>Equipment</option><option>Audio-Visual</option><option>Furniture</option><option>Staff</option><option>Transportation</option></select></label>
+                <label>Total Quantity <em>*</em><input name="totalQuantity" type="number" min="1" step="1" required placeholder="Enter quantity"></label>
+                <label>Status <em>*</em><select name="status" required><option>Available</option><option>Unavailable</option></select></label>
+                <label class="full-width">Description <textarea name="description" rows="3" required placeholder="Describe this resource"></textarea></label>
+              </div><p class="form-error" role="alert" aria-live="polite"></p><div class="form-actions"><button type="reset" class="secondary-button">Cancel</button><button type="submit" class="primary-button">Save Resource</button></div></form>
+            </article>
+            <article class="panel form-panel hidden" id="editResourcePanel"><div class="panel-header"><h2>Edit Resource</h2><button class="close-button" data-close-resource="editResourcePanel" aria-label="Close edit resource form"><i class="fa-solid fa-xmark"></i></button></div>
+              <form id="editResourceForm" class="event-form" novalidate><input type="hidden" name="id"><div class="form-grid">
+                <label>Resource Name <em>*</em><input name="name" required></label>
+                <label>Resource Type <em>*</em><select name="type" required><option>Equipment</option><option>Audio-Visual</option><option>Furniture</option><option>Staff</option><option>Transportation</option></select></label>
+                <label>Total Quantity <em>*</em><input name="totalQuantity" type="number" min="1" step="1" required></label>
+                <label>Status <em>*</em><select name="status" required><option>Available</option><option>Unavailable</option></select></label>
+                <label class="full-width">Description <textarea name="description" rows="3" required></textarea></label>
+              </div><p class="form-error" role="alert" aria-live="polite"></p><div class="form-actions"><button type="button" id="cancelResourceEdit" class="secondary-button">Cancel</button><button type="submit" class="primary-button">Update Resource</button></div></form>
+            </article>
+            <article class="panel form-panel allocation-panel" id="allocationPanel"><div class="panel-header"><h2>Allocate Resources to Event</h2></div>
+              <form id="allocationForm" class="event-form" novalidate><input type="hidden" name="id"><div class="form-grid">
+                <label>Event <em>*</em><select name="eventId" required><option value="">Select event</option></select></label>
+                <label>Resource <em>*</em><select name="resourceId" required><option value="">Select resource</option></select></label>
+                <label>Requested Quantity <em>*</em><input name="quantity" type="number" min="1" step="1" required placeholder="Quantity needed"></label>
+                <label>Available for Event Time <strong id="allocationAvailable">Select event and resource</strong></label>
+                <div class="full-width allocation-schedule" id="allocationSchedule">Event date and time are loaded from the selected event.</div>
+              </div><p class="form-error" role="alert" aria-live="polite"></p><div class="form-actions"><button type="button" id="cancelAllocationEdit" class="secondary-button hidden">Cancel Edit</button><button type="submit" id="saveAllocationBtn" class="primary-button">Allocate Resource</button></div></form>
+            </article>
+          </section>
+          <section class="panel events-panel allocation-history-panel"><div class="panel-header"><h2>Allocation History</h2><label class="resource-filter">Status <select id="allocationStatusFilter"><option value="all">All statuses</option><option value="Allocated">Allocated</option><option value="Cancelled">Cancelled</option></select></label></div>
+            <div class="table-scroll"><table><thead><tr><th>Event</th><th>Resource</th><th>Quantity Allocated</th><th>Date and Time</th><th>Allocation Status</th><th>Actions</th></tr></thead><tbody id="allocationHistoryTable"></tbody></table></div>
+            <div class="table-footer"><span id="allocationTableSummary">Showing 0 allocations</span></div>
+          </section>
+        </section>
+
+        <section id="venuesView" class="hidden">
+          <section class="stats-grid venue-stats-grid">
+            <article class="stat-card stat-blue"><div class="stat-icon"><i class="fa-solid fa-location-dot"></i></div><div><span>Total Venues</span><strong id="totalVenues">0</strong></div></article>
+            <article class="stat-card stat-green"><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div><div><span>Available Venues</span><strong id="availableVenues">0</strong></div></article>
+            <article class="stat-card stat-orange"><div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div><div><span>Booked Venues</span><strong id="bookedVenues">0</strong></div></article>
+            <article class="stat-card stat-purple"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><div><span>Total Capacity</span><strong id="totalCapacity">0</strong></div></article>
+          </section>
+          <section class="panel events-panel" id="venues">
+            <div class="panel-header venue-toolbar"><h2>All Venues</h2><label class="availability-filter">Availability <select id="availabilityFilter"><option value="all">All venues</option><option value="available">Available</option><option value="booked">Booked</option></select></label><button id="addVenueBtn" class="primary-button"><i class="fa-solid fa-plus"></i> Add Venue</button></div>
+            <div class="table-scroll"><table><thead><tr><th>Venue ID</th><th>Venue Name</th><th>Location</th><th>Capacity</th><th>Cost Per Day (₹)</th><th>Availability</th><th>Actions</th></tr></thead><tbody id="venuesTable"></tbody></table></div>
+            <div class="table-footer"><span id="venueTableSummary">Showing 0 venues</span><div class="pagination"><button id="prevVenuePage" aria-label="Previous venues page"><i class="fa-solid fa-chevron-left"></i></button><span id="venuePageNumber" class="page-number" aria-current="page">1</span><button id="nextVenuePage" aria-label="Next venues page"><i class="fa-solid fa-chevron-right"></i></button></div></div>
+          </section>
+          <section class="forms-grid venue-forms-grid">
+            <article class="panel form-panel" id="addVenuePanel"><div class="panel-header"><h2>Add Venue</h2><button class="close-button" data-close-venue="addVenuePanel" aria-label="Close add venue form"><i class="fa-solid fa-xmark"></i></button></div>
+              <form id="addVenueForm" class="event-form" novalidate><div class="form-grid">
+                <label>Venue Name <em>*</em><input name="name" required placeholder="Enter venue name"></label>
+                <label>Location <em>*</em><input name="location" required placeholder="Enter city or location"></label>
+                <label>Capacity <em>*</em><input name="capacity" type="number" min="1" step="1" required placeholder="Maximum attendees"></label>
+                <label>Cost Per Day (₹) <em>*</em><input name="costPerDay" type="number" min="0" step="0.01" required placeholder="Enter daily cost"></label>
+                <label class="full-width">Description <textarea name="description" rows="3" required placeholder="Describe this venue"></textarea></label>
+              </div><p class="form-error" role="alert" aria-live="polite"></p><div class="form-actions"><button type="reset" class="secondary-button">Cancel</button><button type="submit" class="primary-button">Save Venue</button></div></form>
+            </article>
+            <article class="panel form-panel hidden" id="editVenuePanel"><div class="panel-header"><h2>Edit Venue</h2><button class="close-button" data-close-venue="editVenuePanel" aria-label="Close edit venue form"><i class="fa-solid fa-xmark"></i></button></div>
+              <form id="editVenueForm" class="event-form" novalidate><input type="hidden" name="id"><div class="form-grid">
+                <label>Venue Name <em>*</em><input name="name" required></label>
+                <label>Location <em>*</em><input name="location" required></label>
+                <label>Capacity <em>*</em><input name="capacity" type="number" min="1" step="1" required></label>
+                <label>Cost Per Day (₹) <em>*</em><input name="costPerDay" type="number" min="0" step="0.01" required></label>
+                <label class="full-width">Description <textarea name="description" rows="3" required></textarea></label>
+              </div><p class="form-error" role="alert" aria-live="polite"></p><div class="form-actions"><button type="button" id="cancelVenueEdit" class="secondary-button">Cancel</button><button type="submit" class="primary-button">Update Venue</button></div></form>
+            </article>
+          </section>
+        </section>
+
+        <section id="schedulingView" class="hidden">
+          <section class="stats-grid scheduling-stats-grid">
+            <article class="stat-card stat-blue"><div class="stat-icon"><i class="fa-regular fa-calendar-check"></i></div><div><span>Scheduled Events</span><strong id="scheduledEventCount">0</strong></div></article>
+            <article class="stat-card stat-green"><div class="stat-icon"><i class="fa-solid fa-location-dot"></i></div><div><span>Venues Available Today</span><strong id="scheduleAvailableVenues">0</strong></div></article>
+            <article class="stat-card stat-purple"><div class="stat-icon"><i class="fa-solid fa-cubes-stacked"></i></div><div><span>Resource Types</span><strong id="scheduleResourceTypes">0</strong></div></article>
+            <article class="stat-card stat-orange"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><div><span>Scheduled Attendees</span><strong id="scheduleAttendees">0</strong></div></article>
+          </section>
+          <section class="panel events-panel">
+            <div class="panel-header"><div><h2 id="scheduleFormTitle">Schedule an Event</h2><small>Choose a date, time, venue and resource quantities. Existing events are updated in place.</small></div></div>
+            <form id="scheduleForm" class="event-form scheduling-form" novalidate>
+              <input type="hidden" name="originalEventId">
+              <div class="form-grid">
+                <label>Event <em>*</em><select name="eventId" required><option value="">Select event</option></select></label>
+                <label>Event Type <strong id="scheduleEventType">Select an event</strong></label>
+                <label>Event Date <em>*</em><input name="date" type="date" required></label>
+                <label>Start Time <em>*</em><input name="startTime" type="time" required></label>
+                <label>End Time <em>*</em><input name="endTime" type="time" required></label>
+                <label>Venue <em>*</em><select name="venueId" required><option value="">Select venue</option></select></label>
+                <label>Expected Attendees <em>*</em><input name="attendees" type="number" min="0" step="1" required></label>
+                <div class="full-width schedule-venue-info" id="scheduleVenueInfo" aria-live="polite">Select a venue to check capacity and cost.</div>
+                <div class="full-width"><div class="schedule-resource-heading"><strong>Resource allocation</strong><span>Available quantity is calculated for the selected date and time.</span></div><div id="scheduleResourceRows" class="schedule-resource-list"></div></div>
+                <section class="full-width optimization-panel" aria-labelledby="optimizationHeading">
+                  <div class="optimization-heading"><div><strong id="optimizationHeading">Availability and requirement forecasts</strong><small>Venue matches use the attendee forecast. Resource quantities use repeated same-category assignment history when available; otherwise enter a known requirement.</small></div><button type="button" id="refreshScheduleRecommendations" class="secondary-button">Refresh recommendations</button></div>
+                  <p id="scheduleRecommendationMessage" class="optimization-message" role="status" aria-live="polite">Choose an event date and time to check backend availability.</p>
+                  <div id="scheduleRecommendations" class="optimization-grid" aria-live="polite"></div>
+                </section>
+              </div>
+              <p class="form-error" id="scheduleError" role="alert" aria-live="polite"></p>
+              <p class="schedule-feedback" id="scheduleFeedback" role="status" aria-live="polite"></p>
+              <div class="form-actions"><button type="button" id="resetScheduleForm" class="secondary-button">Clear</button><button type="button" id="checkScheduleAvailability" class="secondary-button">Check Availability</button><button type="submit" class="primary-button" id="confirmSchedule">Confirm Schedule</button></div>
+            </form>
+          </section>
+          <section class="panel events-panel">
+            <div class="panel-header scheduling-toolbar"><h2>Scheduled Events</h2><label class="resource-filter">Status <select id="scheduleStatusFilter"><option value="all">All statuses</option><option>Scheduled</option><option>Confirmed</option><option>Cancelled</option></select></label><label class="resource-filter">Date <input id="scheduleDateFilter" type="date"></label></div>
+            <div class="table-scroll"><table><thead><tr><th>Event Name</th><th>Event Type</th><th>Date</th><th>Start Time</th><th>End Time</th><th>Venue</th><th>Attendees</th><th>Allocated Resources</th><th>Booking Status</th><th>Actions</th></tr></thead><tbody id="schedulesTable"></tbody></table></div>
+            <div class="table-footer"><span id="scheduleTableSummary">Showing 0 schedules</span></div>
+          </section>
+          <section class="panel events-panel schedule-calendar-panel"><div class="panel-header"><h2>Calendar View</h2><label class="resource-filter">Show date <input id="calendarDate" type="date"></label></div><div id="scheduleCalendar" class="schedule-calendar" aria-live="polite"></div></section>
+        </section>
+
+        <section id="budgetsView" class="hidden" aria-labelledby="budgetPageTitle">
+          <article class="panel form-panel finance-form-panel">
+            <div class="panel-header"><div><h2 id="budgetPageTitle">Event Budget Management</h2><p class="panel-description">Assign and update budgets for events stored in the EventSphere backend.</p></div></div>
+            <form id="budgetForm" class="event-form">
+              <div class="form-grid">
+                <label>Event <em>*</em><select id="budgetEventSelect" name="event_id" required><option value="">Loading backend events…</option></select></label>
+                <label>Total Budget <em>*</em><input name="total_budget" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Enter total budget" required></label>
+                <label>Currency <em>*</em><input name="currency" type="text" value="INR" minlength="3" maxlength="3" pattern="[A-Z]{3}" autocomplete="off" aria-describedby="budgetCurrencyHelp" required><small id="budgetCurrencyHelp" class="finance-help">Use a three-letter uppercase currency code.</small></label>
+              </div>
+              <p id="budgetFormMessage" class="finance-message" role="status" aria-live="polite"></p>
+              <div class="form-actions"><button type="reset" id="budgetResetButton" class="secondary-button">Reset</button><button type="submit" id="budgetSubmitButton" class="primary-button" disabled>Assign Budget</button></div>
+            </form>
+          </article>
+          <section class="panel events-panel finance-list-panel" aria-labelledby="budgetListTitle">
+            <div class="panel-header finance-toolbar"><div><h2 id="budgetListTitle">Assigned Event Budgets</h2><p id="budgetListSummary" class="finance-count">Loading budgets…</p></div><label class="resource-filter">Event <select id="budgetEventFilter"><option value="all">All events</option></select></label><button type="button" id="refreshBudgetsButton" class="secondary-button"><i class="fa-solid fa-rotate"></i> Refresh</button></div>
+            <p id="budgetListMessage" class="finance-list-message" role="status" aria-live="polite"></p>
+            <div class="table-scroll"><table class="finance-table"><thead><tr><th>Event</th><th>Event Date</th><th>Venue</th><th>Total Budget</th><th>Currency</th><th>Last Updated</th><th>Action</th></tr></thead><tbody id="budgetsTable"><tr><td colspan="7" class="finance-empty-state">Loading budgets…</td></tr></tbody></table></div>
+          </section>
+        </section>
+
+        <section id="expensesView" class="hidden" aria-labelledby="expensePageTitle">
+          <section class="panel events-panel finance-summary-panel" aria-labelledby="expenseSummaryTitle">
+            <div class="panel-header finance-toolbar"><div><h2 id="expenseSummaryTitle">Event Budget Summary</h2><p class="panel-description">Values are calculated by the backend from the selected event’s current budget and recorded expenses.</p></div><label class="resource-filter">Summary event <select id="expenseSummaryEvent"><option value="">Select an event</option></select></label></div>
+            <div id="expenseSummaryMessage" class="finance-summary-message" role="status" aria-live="polite">Select an event to view its budget summary.</div>
+            <div class="stats-grid finance-summary-grid">
+              <article class="stat-card stat-blue"><div class="stat-icon"><i class="fa-solid fa-wallet"></i></div><div><span>Total Budget</span><strong id="expenseTotalBudget">—</strong></div></article>
+              <article class="stat-card stat-orange"><div class="stat-icon"><i class="fa-solid fa-receipt"></i></div><div><span>Total Expenses</span><strong id="expenseTotalSpent">—</strong></div></article>
+              <article class="stat-card stat-green" id="expenseRemainingCard"><div class="stat-icon"><i class="fa-solid fa-scale-balanced"></i></div><div><span>Remaining Budget</span><strong id="expenseRemainingBudget">—</strong></div></article>
+              <article class="stat-card stat-purple"><div class="stat-icon"><i class="fa-solid fa-chart-pie"></i></div><div><span>Budget Utilization</span><strong id="expenseUtilization">—</strong></div></article>
+            </div>
+            <div class="finance-progress-wrap"><div class="finance-progress-track"><div id="expenseUtilizationBar" class="finance-progress-bar"></div></div><span id="expenseOverBudgetMessage" class="finance-over-budget" role="status" aria-live="polite"></span></div>
+          </section>
+
+          <section class="panel events-panel finance-list-panel approval-panel" aria-labelledby="expenseApprovalTitle">
+            <div class="panel-header finance-toolbar"><div><h2 id="expenseApprovalTitle">Pending Approvals</h2><p id="expenseApprovalListSummary" class="finance-count">Loading pending requests…</p></div><button type="button" id="refreshExpenseApprovalsButton" class="secondary-button"><i class="fa-solid fa-rotate"></i> Refresh approvals</button></div>
+            <div id="expenseApprovalSummary" class="approval-summary-grid" aria-live="polite">
+              <article class="approval-summary-card approval-pending"><span>Pending</span><strong id="approvalPendingCount">—</strong><small id="approvalPendingAmount">—</small></article>
+              <article class="approval-summary-card approval-approved"><span>Approved</span><strong id="approvalApprovedCount">—</strong><small id="approvalApprovedAmount">—</small></article>
+              <article class="approval-summary-card approval-rejected"><span>Rejected</span><strong id="approvalRejectedCount">—</strong><small id="approvalRejectedAmount">—</small></article>
+            </div>
+            <p id="expenseApprovalMessage" class="finance-list-message" role="status" aria-live="polite"></p>
+            <div class="table-scroll"><table class="finance-table approval-table"><thead><tr><th>Expense</th><th>Event</th><th>Category</th><th>Amount</th><th>Date</th><th>Description</th><th>Decision</th></tr></thead><tbody id="pendingExpensesTable"><tr><td colspan="7" class="finance-empty-state">Loading pending requests…</td></tr></tbody></table></div>
+          </section>
+
+          <article class="panel form-panel finance-form-panel" aria-labelledby="expensePageTitle">
+            <div class="panel-header"><div><h2 id="expensePageTitle">Expense Management</h2><p class="panel-description">Record actual event expenses. Expenses can exceed an event budget; the summary reports the variance.</p></div></div>
+            <form id="expenseForm" class="event-form">
+              <div class="form-grid">
+                <label>Expense Title <em>*</em><input name="expense_title" type="text" maxlength="200" placeholder="Enter expense title" required></label>
+                <label>Event <em>*</em><select name="event_id" id="expenseFormEvent" required><option value="">Loading backend events…</option></select></label>
+                <label>Category <em>*</em><select name="category" required><option value="">Select a category</option><option>Venue</option><option>Catering</option><option>Staffing</option><option>Marketing</option><option>Logistics</option><option>Equipment</option></select></label>
+                <label>Amount <em>*</em><input name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Enter expense amount" required></label>
+                <label>Expense Date <em>*</em><input name="expense_date" type="date" required></label>
+                <label class="full-width">Description <textarea name="description" rows="2" maxlength="2000" placeholder="Add expense details (optional)"></textarea></label>
+              </div>
+              <p id="expenseFormMessage" class="finance-message" role="status" aria-live="polite"></p>
+              <div class="form-actions"><button type="button" id="cancelExpenseEdit" class="secondary-button hidden">Cancel Edit</button><button type="reset" class="secondary-button">Reset</button><button type="submit" id="expenseSubmitButton" class="primary-button" disabled>Add Expense</button></div>
+            </form>
+          </article>
+
+          <section class="panel events-panel finance-list-panel" aria-labelledby="expenseListTitle">
+            <div class="panel-header finance-toolbar"><div><h2 id="expenseListTitle">Recorded Expenses</h2><p id="expenseListSummary" class="finance-count">Loading expenses…</p></div><label class="resource-filter">Event <select id="expenseEventFilter"><option value="all">All events</option></select></label><label class="resource-filter">Category <select id="expenseCategoryFilter"><option value="all">All categories</option><option>Venue</option><option>Catering</option><option>Staffing</option><option>Marketing</option><option>Logistics</option><option>Equipment</option></select></label><label class="resource-filter">Approval <select id="expenseApprovalFilter"><option value="all">All statuses</option><option>Pending</option><option>Approved</option><option>Rejected</option></select></label><button type="button" id="refreshExpensesButton" class="secondary-button"><i class="fa-solid fa-rotate"></i> Refresh</button></div>
+            <p id="expenseListMessage" class="finance-list-message" role="status" aria-live="polite"></p>
+            <div class="table-scroll"><table class="finance-table expense-table"><thead><tr><th>Expense</th><th>Event</th><th>Category</th><th>Amount</th><th>Date</th><th>Approval Status</th><th>Description</th><th>Actions</th></tr></thead><tbody id="expensesTable"><tr><td colspan="8" class="finance-empty-state">Loading expenses…</td></tr></tbody></table></div>
+          </section>
+        </section>
+
+        <section id="sponsorshipsView" class="hidden" aria-labelledby="sponsorPageTitle">
+          <section class="stats-grid finance-summary-grid" aria-label="Sponsorship totals">
+            <article class="stat-card stat-green"><div class="stat-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div><div><span>Revenue Received (Paid)</span><strong id="sponsorTotalReceived">—</strong></div></article>
+            <article class="stat-card stat-orange"><div class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></div><div><span>Pledged (Unpaid)</span><strong id="sponsorTotalPledged">—</strong></div></article>
+            <article class="stat-card stat-blue"><div class="stat-icon"><i class="fa-solid fa-sack-dollar"></i></div><div><span>Total Sponsorship</span><strong id="sponsorTotalAll">—</strong></div></article>
+            <article class="stat-card stat-purple"><div class="stat-icon"><i class="fa-solid fa-handshake"></i></div><div><span>Sponsors</span><strong id="sponsorCount">—</strong></div></article>
+          </section>
+          <article class="panel form-panel finance-form-panel">
+            <div class="panel-header"><div><h2 id="sponsorPageTitle">Sponsorship Management</h2><p class="panel-description">Register sponsors for backend events and track pledged and received revenue.</p></div></div>
+            <form id="sponsorForm" class="event-form" novalidate>
+              <div class="form-grid">
+                <label>Event <em>*</em><select name="event_id" id="sponsorEventSelect" required><option value="">Loading backend events…</option></select></label>
+                <label>Sponsor Name <em>*</em><input name="sponsor_name" type="text" maxlength="200" placeholder="Enter sponsor name" required></label>
+                <label>Contact Person <em>*</em><input name="contact_person" type="text" maxlength="200" placeholder="Enter contact person" required></label>
+                <label>Email <em>*</em><input name="email" type="email" maxlength="254" placeholder="sponsor@example.com" required></label>
+                <label>Phone <em>*</em><input name="phone" type="tel" maxlength="40" placeholder="+91 98765 43210" required></label>
+                <label>Sponsorship Category <em>*</em><select name="sponsorship_category" required><option value="">Select category</option><option>Title</option><option>Platinum</option><option>Gold</option><option>Silver</option><option>Bronze</option><option>Supporting</option></select></label>
+                <label>Amount (₹) <em>*</em><input name="sponsorship_amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Enter sponsorship amount" required></label>
+                <label>Payment Status <em>*</em><select name="payment_status"><option>Pledged</option><option>Paid</option></select></label>
+                <label class="full-width">Description <span class="optional-label">Optional</span><textarea name="description" rows="2" maxlength="2000" placeholder="Add sponsorship details"></textarea></label>
+              </div>
+              <p id="sponsorFormMessage" class="finance-message" role="status" aria-live="polite"></p>
+              <div class="form-actions"><button type="button" id="sponsorCancelEdit" class="secondary-button hidden">Cancel Edit</button><button type="reset" id="sponsorResetButton" class="secondary-button">Reset</button><button type="submit" id="sponsorSubmitButton" class="primary-button">Add Sponsor</button></div>
+            </form>
+          </article>
+          <section class="panel events-panel finance-list-panel" aria-labelledby="sponsorListTitle">
+            <div class="panel-header finance-toolbar"><div><h2 id="sponsorListTitle">Sponsors</h2><p id="sponsorListSummary" class="finance-count">Loading sponsors…</p></div><label class="resource-filter">Event <select id="sponsorEventFilter"><option value="">All events</option></select></label></div>
+            <p id="sponsorListMessage" class="finance-list-message" role="status" aria-live="polite"></p>
+            <div class="table-scroll"><table class="finance-table"><thead><tr><th>Sponsor</th><th>Event</th><th>Contact</th><th>Category</th><th>Amount</th><th>Payment</th><th>Actions</th></tr></thead><tbody id="sponsorsTable"><tr><td colspan="7" class="finance-empty-state">Loading sponsors from the backend…</td></tr></tbody></table></div>
+          </section>
+        </section>
+
+        <section id="notificationsView" class="hidden" aria-labelledby="notifPageTitle">
+          <section class="panel events-panel finance-list-panel">
+            <div class="panel-header finance-toolbar"><div><h2 id="notifPageTitle">Notification &amp; Reminder History</h2><p id="notifSummary" class="finance-count">Loading notifications…</p></div><div><label class="resource-filter">Type <select id="notifTypeFilter"><option value="">All types</option></select></label> <button type="button" id="notifRefresh" class="secondary-button"><i class="fa-solid fa-rotate"></i> Refresh</button></div></div>
+            <p id="notifMessage" class="finance-list-message" role="status" aria-live="polite"></p>
+            <div class="table-scroll"><table class="finance-table"><thead><tr><th>When</th><th>Type</th><th>Event</th><th>Recipient</th><th>Subject</th><th>Status</th><th>Mode</th></tr></thead><tbody id="notifTable"><tr><td colspan="7" class="finance-empty-state">Loading…</td></tr></tbody></table></div>
+          </section>
+        </section>
+
+        <section id="reportsView" class="hidden">
+          <section class="panel events-panel report-panel performance-report-panel" aria-labelledby="performanceReportTitle">
+            <div class="panel-header"><div><h2 id="performanceReportTitle">Event Performance Report</h2><p class="dashboard-caption">Live registrations, attendance targets and actual budget performance from the EventSphere backend.</p></div><div class="report-export-actions"><button type="button" class="secondary-button" data-export-report="performance" data-export-format="pdf">Export PDF</button><button type="button" class="secondary-button" data-export-report="performance" data-export-format="csv">Export CSV</button><button type="button" id="refreshPerformanceReport" class="secondary-button"><i class="fa-solid fa-rotate"></i> Refresh</button></div></div>
+            <div class="performance-report-filters">
+              <label>Event<select id="performanceEventFilter"><option value="all">All events</option></select></label>
+              <label>Event date from<input id="performanceDateFrom" type="date"></label>
+              <label>Event date to<input id="performanceDateTo" type="date"></label>
+              <button type="button" id="clearPerformanceFilters" class="secondary-button">Clear filters</button>
+            </div>
+            <p id="performanceReportMessage" class="performance-report-message" role="status" aria-live="polite">Loading event performance from the backend…</p>
+            <p class="report-export-feedback" data-export-feedback="performance" role="status" aria-live="polite"></p><div class="table-scroll"><table class="dashboard-table performance-report-table"><thead><tr><th>Event</th><th>Date</th><th>Category</th><th>Registered Attendees</th><th>Expected Attendees</th><th>Total Budget</th><th>Actual Expenses</th><th>Remaining Budget</th><th>Utilization</th></tr></thead><tbody id="performanceReportRows"><tr><td colspan="9" class="dashboard-empty">Loading event performance…</td></tr></tbody></table></div>
+            <div class="table-footer"><span id="performanceReportSummary">Loading report…</span></div>
+          </section>
+          <section class="attendee-report-section" aria-labelledby="attendeeReportTitle">
+            <div class="panel events-panel report-panel attendee-report-panel">
+              <div class="panel-header"><div><h2 id="attendeeReportTitle">Attendee Registration Report</h2><p class="dashboard-caption">Registration details and status from the EventSphere database.</p></div><div class="report-export-actions"><button type="button" class="secondary-button" data-export-report="attendees" data-export-format="pdf">Export PDF</button><button type="button" class="secondary-button" data-export-report="attendees" data-export-format="csv">Export CSV</button><button type="button" id="refreshAttendeeReport" class="secondary-button"><i class="fa-solid fa-rotate"></i> Refresh</button></div></div>
+              <div class="attendee-report-summary" aria-label="Registration summary">
+                <article class="attendee-summary-card"><span>Registrations</span><strong id="attendeeReportTotal">—</strong></article>
+                <article class="attendee-summary-card attendee-summary-active"><span>Active</span><strong id="attendeeReportActive">—</strong></article>
+                <article class="attendee-summary-card attendee-summary-cancelled"><span>Cancelled</span><strong id="attendeeReportCancelled">—</strong></article>
+              </div>
+              <div class="attendee-report-filters">
+                <label>Event<select id="attendeeReportEventFilter"><option value="all">All events</option></select></label>
+                <label>Registration date from<input id="attendeeReportDateFrom" type="date"></label>
+                <label>Registration date to<input id="attendeeReportDateTo" type="date"></label>
+                <label>Status<select id="attendeeReportStatusFilter"><option value="all">All statuses</option><option value="Active">Active</option><option value="Cancelled">Cancelled</option></select></label>
+                <button type="button" id="clearAttendeeReportFilters" class="secondary-button">Clear filters</button>
+              </div>
+              <p id="attendeeReportMessage" class="attendee-report-message" role="status" aria-live="polite">Loading registrations from the backend…</p><p class="report-export-feedback" data-export-feedback="attendees" role="status" aria-live="polite"></p>
+              <div class="table-scroll"><table class="dashboard-table attendee-report-table"><thead><tr><th>Registration ID</th><th>Attendee</th><th>Email</th><th>Phone</th><th>Event</th><th>Category</th><th>Registration Date</th><th>Status</th></tr></thead><tbody id="attendeeReportRows"><tr><td colspan="8" class="dashboard-empty">Loading attendee registrations…</td></tr></tbody></table></div>
+              <div class="table-footer"><span id="attendeeReportResultCount">Loading registrations…</span></div>
+            </div>
+          </section>
+          <section class="budget-report-section" aria-labelledby="eventBudgetReportTitle">
+            <div class="panel events-panel report-panel budget-report-panel">
+              <div class="panel-header"><div><h2 id="eventBudgetReportTitle">Event-wise Budget Report</h2><p class="dashboard-caption">Assigned budgets, recorded expenses and utilization by event.</p></div><div class="report-export-actions"><button type="button" class="secondary-button" data-export-report="budgets" data-export-format="pdf">Export PDF</button><button type="button" class="secondary-button" data-export-report="budgets" data-export-format="csv">Export CSV</button><button type="button" id="refreshBudgetReport" class="secondary-button"><i class="fa-solid fa-rotate"></i> Refresh</button></div></div>
+              <div class="budget-report-filters">
+                <label>Event<select id="budgetReportEventFilter"><option value="all">All events</option></select></label>
+                <label>Event date from<input id="budgetReportDateFrom" type="date"></label>
+                <label>Event date to<input id="budgetReportDateTo" type="date"></label>
+                <button type="button" id="clearBudgetReportFilters" class="secondary-button">Clear filters</button>
+              </div>
+              <p id="budgetReportMessage" class="budget-report-message" role="status" aria-live="polite">Loading event budgets from the backend…</p><p class="report-export-feedback" data-export-feedback="budgets" role="status" aria-live="polite"></p>
+              <div class="table-scroll"><table class="dashboard-table budget-report-table"><thead><tr><th>Event</th><th>Event Date</th><th>Total Budget</th><th>Recorded Expenses</th><th>Remaining Budget</th><th>Utilization</th><th>Budget Status</th></tr></thead><tbody id="budgetReportRows"><tr><td colspan="7" class="dashboard-empty">Loading budget report…</td></tr></tbody></table></div>
+              <div class="table-footer"><span id="budgetReportSummary">Loading report…</span></div>
+            </div>
+          </section>
+          <section class="vendor-performance-section" aria-labelledby="vendorPerformanceTitle">
+            <div class="panel events-panel report-panel vendor-performance-panel">
+              <div class="panel-header"><div><h2 id="vendorPerformanceTitle">Vendor Performance</h2><p class="dashboard-caption">Vendor and event assignment records from the existing Vendor Management section.</p></div><div class="report-export-actions"><button type="button" class="secondary-button" data-export-report="vendors" data-export-format="pdf">Export PDF</button><button type="button" class="secondary-button" data-export-report="vendors" data-export-format="csv">Export CSV</button><button type="button" id="refreshVendorPerformance" class="secondary-button"><i class="fa-solid fa-rotate"></i> Refresh</button></div></div>
+              <p id="vendorPerformanceSourceNote" class="vendor-performance-note" role="note">Approval decisions are not recorded; the report shows each vendor’s existing contract status.</p>
+              <div class="vendor-performance-stats" aria-label="Vendor statistics">
+                <article class="vendor-performance-stat"><span>Total registered vendors</span><strong id="vendorPerformanceTotal">—</strong></article>
+                <article class="vendor-performance-stat vendor-stat-approval"><span>Approved vendors</span><strong id="vendorPerformanceApproved">Not tracked</strong></article>
+                <article class="vendor-performance-stat vendor-stat-active"><span>Active contracts</span><strong id="vendorPerformanceActive">—</strong></article>
+                <article class="vendor-performance-stat vendor-stat-pending"><span>Pending contracts</span><strong id="vendorPerformancePending">—</strong></article>
+                <article class="vendor-performance-stat vendor-stat-assignments"><span>Event assignments</span><strong id="vendorPerformanceAssignments">—</strong></article>
+              </div>
+              <div class="vendor-performance-filters">
+                <label>Vendor name<input id="vendorPerformanceNameFilter" type="search" placeholder="Search vendors"></label>
+                <label>Service category<select id="vendorPerformanceCategoryFilter"><option value="all">All categories</option></select></label>
+                <label>Event<select id="vendorPerformanceEventFilter"><option value="all">All events</option></select></label>
+                <label>Contract status<select id="vendorPerformanceStatusFilter"><option value="all">All statuses</option></select></label>
+                <button type="button" id="clearVendorPerformanceFilters" class="secondary-button">Clear filters</button>
+              </div>
+              <p id="vendorPerformanceMessage" class="vendor-performance-message" role="status" aria-live="polite">Loading vendor records…</p><p class="report-export-feedback" data-export-feedback="vendors" role="status" aria-live="polite"></p>
+              <div class="table-scroll"><table class="dashboard-table vendor-performance-table"><thead><tr><th>Vendor</th><th>Service Category</th><th>Contact Person</th><th>Email</th><th>Phone</th><th>Assigned Events</th><th>Assignment Count</th><th>Approval / Contract Status</th></tr></thead><tbody id="vendorPerformanceRows"><tr><td colspan="8" class="dashboard-empty">Loading vendor performance…</td></tr></tbody></table></div>
+              <div class="table-footer"><span id="vendorPerformanceResultCount">Loading vendors…</span></div>
+            </div>
+          </section>
+          <section class="stats-grid report-stats-grid">
+            <article class="stat-card stat-blue"><div class="stat-icon"><i class="fa-solid fa-wallet"></i></div><div><span>Planned Event Budget</span><strong id="reportPlannedBudget">₹0</strong></div></article>
+            <article class="stat-card stat-green"><div class="stat-icon"><i class="fa-solid fa-building"></i></div><div><span>Estimated Venue Cost</span><strong id="reportVenueEstimate">₹0</strong></div></article>
+            <article class="stat-card stat-purple"><div class="stat-icon"><i class="fa-regular fa-calendar-check"></i></div><div><span>Active Schedules</span><strong id="reportScheduleCount">0</strong></div></article>
+            <article class="stat-card stat-orange"><div class="stat-icon"><i class="fa-solid fa-boxes-stacked"></i></div><div><span>Resource Types</span><strong id="reportResourceTypeCount">0</strong></div></article>
+          </section>
+          <section class="panel events-panel report-filter-panel">
+            <div class="panel-header"><div><h2>Report Filters</h2><small>All reports use the current saved events, venues, schedules and allocations.</small></div><button id="clearReportFilters" class="secondary-button">Clear Filters</button></div>
+            <div class="report-filters">
+              <label>Event from<input id="reportDateFrom" type="date"></label><label>Event to<input id="reportDateTo" type="date"></label>
+              <label>Event type<select id="reportEventType"><option value="all">All types</option></select></label>
+              <label>Event status<select id="reportEventStatus"><option value="all">All statuses</option><option>Planned</option><option>Active</option><option>Completed</option><option>Cancelled</option></select></label>
+              <label>Venue location<select id="reportVenueLocation"><option value="all">All locations</option></select></label>
+              <label>Venue availability<select id="reportVenueAvailability"><option value="all">All venues</option><option>Available</option><option>Booked</option></select></label>
+              <label>Resource type<select id="reportResourceType"><option value="all">All types</option></select></label>
+              <label>Resource availability<select id="reportResourceAvailability"><option value="all">All states</option><option>Available</option><option>In Use</option><option>Unavailable</option></select></label>
+              <label>Schedule date<input id="reportScheduleDate" type="date"></label>
+              <label>Schedule venue<select id="reportScheduleVenue"><option value="all">All venues</option></select></label>
+            </div>
+          </section>
+          <section class="panel events-panel report-panel"><div class="panel-header"><h2>Event Report</h2><button class="primary-button" data-export-report="events"><i class="fa-solid fa-download"></i> Export CSV</button></div><div class="table-scroll"><table><thead><tr><th>Event ID</th><th>Event Name</th><th>Type</th><th>Date</th><th>Start Time</th><th>End Time</th><th>Venue</th><th>Expected Attendees</th><th>Budget (₹)</th><th>Status</th></tr></thead><tbody id="reportEventsTable"></tbody></table></div><div class="table-footer"><span id="reportEventsSummary">0 events</span></div></section>
+          <section class="panel events-panel report-panel"><div class="panel-header"><h2>Venue Report</h2><button class="primary-button" data-export-report="venues"><i class="fa-solid fa-download"></i> Export CSV</button></div><div class="table-scroll"><table><thead><tr><th>Venue Name</th><th>Location</th><th>Capacity</th><th>Cost Per Day (₹)</th><th>Booking Status</th><th>Upcoming Bookings</th></tr></thead><tbody id="reportVenuesTable"></tbody></table></div><div class="table-footer"><span id="reportVenuesSummary">0 venues</span></div></section>
+          <section class="panel events-panel report-panel"><div class="panel-header"><h2>Resource Report</h2><button class="primary-button" data-export-report="resources"><i class="fa-solid fa-download"></i> Export CSV</button></div><div class="table-scroll"><table><thead><tr><th>Resource Name</th><th>Resource Type</th><th>Total Quantity</th><th>Allocated Quantity</th><th>Available Quantity</th><th>Status</th></tr></thead><tbody id="reportResourcesTable"></tbody></table></div><div class="table-footer"><span id="reportResourcesSummary">0 resources</span></div></section>
+          <section class="panel events-panel report-panel"><div class="panel-header"><h2>Scheduling Report</h2><button class="primary-button" data-export-report="schedules"><i class="fa-solid fa-download"></i> Export CSV</button></div><div class="table-scroll"><table><thead><tr><th>Event Name</th><th>Date</th><th>Start Time</th><th>End Time</th><th>Venue</th><th>Allocated Resources</th><th>Booking Status</th><th>Scheduling Conflicts</th></tr></thead><tbody id="reportSchedulesTable"></tbody></table></div><div class="table-footer"><span id="reportSchedulesSummary">0 schedules</span></div></section>
+          <section class="panel events-panel report-panel"><div class="panel-header"><div><h2>Budget Summary</h2><small>Venue costs are estimates based on each scheduled event’s daily venue rate. These figures are planned amounts, not actual expenses.</small></div><button class="primary-button" data-export-report="budget"><i class="fa-solid fa-download"></i> Export CSV</button></div><div class="table-scroll"><table><thead><tr><th>Event</th><th>Event Budget (₹)</th><th>Venue Cost Estimate (₹)</th><th>Estimated Total (₹)</th><th>Basis</th></tr></thead><tbody id="reportBudgetTable"></tbody></table></div><div class="table-footer"><span id="reportBudgetSummary">Estimated totals</span></div></section>
+        </section>
+
+        <section id="operationalForecastingView" class="hidden" aria-label="Operational Forecasting dashboard">
+          <div class="forecast-toolbar"><p id="operationalForecastStatus" role="status" aria-live="polite">Loading forecasts from EventSphere…</p><button type="button" id="refreshOperationalForecast" class="secondary-button"><i class="fa-solid fa-rotate"></i> Refresh</button></div>
+          <p id="operationalForecastError" class="dashboard-error" role="alert" aria-live="polite"></p>
+          <section class="stats-grid forecast-kpis" aria-label="Forecast summary">
+            <article class="stat-card stat-blue"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><div><span>Forecasted Attendees</span><strong id="forecastAttendeeTotal">—</strong><small id="forecastAttendeeNote">Upcoming events</small></div></article>
+            <article class="stat-card stat-green"><div class="stat-icon"><i class="fa-solid fa-location-dot"></i></div><div><span>Suitable Venue Options</span><strong id="forecastVenueOptions">—</strong><small>Capacity and schedule checked</small></div></article>
+            <article class="stat-card stat-purple"><div class="stat-icon"><i class="fa-solid fa-cube"></i></div><div><span>Equipment Estimates</span><strong id="forecastEquipmentEstimates">—</strong><small id="forecastEquipmentNote">Supported by assignment history</small></div></article>
+            <article class="stat-card stat-orange"><div class="stat-icon"><i class="fa-solid fa-wallet"></i></div><div><span>Estimated Operational Budget</span><strong id="forecastBudgetEstimate">—</strong><small id="forecastBudgetNote">Requires comparable budget history</small></div></article>
+          </section>
+          <section class="forecast-grid">
+            <article class="panel forecast-panel"><div class="panel-header"><div><h2>Attendance Forecast</h2><p class="dashboard-caption">Past registration activity and upcoming estimates; check-in attendance data is unavailable.</p></div></div><div id="forecastAttendanceChart" class="forecast-chart" role="status" aria-live="polite">Loading chart…</div></article>
+            <article class="panel forecast-panel"><div class="panel-header"><div><h2>Forecast Insights</h2><p class="dashboard-caption">Observations derived from current records and forecast limits.</p></div></div><ul id="forecastInsights" class="forecast-insights"><li>Loading insights…</li></ul></article>
+          </section>
+          <section class="forecast-grid">
+            <article class="panel forecast-panel"><div class="panel-header"><div><h2>Resource Demand Forecast</h2><p class="dashboard-caption">Venue fit and equipment estimates supported by historical assignments.</p></div></div><div class="table-scroll"><table class="dashboard-table"><thead><tr><th>Event</th><th>Date</th><th>Demand</th><th>Availability / Limitation</th></tr></thead><tbody id="forecastDemandRows"><tr><td colspan="4" class="dashboard-empty">Loading resource demand…</td></tr></tbody></table></div></article>
+            <article class="panel forecast-panel"><div class="panel-header"><div><h2>Integration Status</h2><p class="dashboard-caption">Live connection checks for core data sources.</p></div></div><div id="forecastIntegrationStatus" class="forecast-integration"><p>Checking APIs…</p></div></article>
+          </section>
+          <section class="panel events-panel forecast-panel"><div class="panel-header"><div><h2>Forecasted Events</h2><p class="dashboard-caption">Only upcoming events with an available estimate are shown as forecasted.</p></div></div><div class="table-scroll"><table class="dashboard-table forecast-events-table"><thead><tr><th>Event</th><th>Category</th><th>Date</th><th>Expected</th><th>Forecast</th><th>Suitable Venues</th><th>Budget Estimate</th><th>Basis</th></tr></thead><tbody id="forecastEventRows"><tr><td colspan="8" class="dashboard-empty">Loading upcoming events…</td></tr></tbody></table></div></section>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="detailsDialog" class="details-dialog">
+    <div class="dialog-heading"><h2>Event Details</h2><button id="closeDetails" class="close-button" aria-label="Close details"><i class="fa-solid fa-xmark"></i></button></div>
+    <div id="detailsContent"></div>
+  </dialog>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+  <script src="milestone3.js"></script>
+</body>
+</html>
+

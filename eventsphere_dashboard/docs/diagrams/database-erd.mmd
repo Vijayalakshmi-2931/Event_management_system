@@ -1,0 +1,115 @@
+erDiagram
+  EVENTS ||--o{ ATTENDEES : registers
+  EVENTS ||--o| BUDGETS : assigned_budget
+  EVENTS ||--o{ EXPENSES : records
+  BUDGETS o|--o{ EXPENSES : budget_for
+  EVENTS ||--o{ SPONSORSHIPS : receives
+  EVENTS o|--o{ NOTIFICATIONS : related_event
+  EVENTS ||--o{ RESOURCE_ASSIGNMENTS : scheduled_for
+  RESOURCES ||--o{ RESOURCE_ASSIGNMENTS : assigned_as
+
+  VENUES {
+    INTEGER id PK
+    TEXT venue_name UK
+    TEXT location
+    INTEGER capacity
+    TEXT availability_status
+    TEXT created_at
+    TEXT updated_at
+  }
+  EVENTS {
+    INTEGER id PK
+    TEXT event_name
+    TEXT event_type
+    TEXT event_date
+    TEXT start_time
+    TEXT end_time
+    TEXT venue
+    INTEGER expected_attendees
+    TEXT status
+    TEXT created_at
+    TEXT updated_at
+  }
+  ATTENDEES {
+    INTEGER id PK
+    TEXT registration_id UK
+    TEXT full_name
+    TEXT email
+    TEXT phone
+    TEXT notes
+    INTEGER event_id FK
+    TEXT category
+    TEXT registration_date
+    TEXT status
+    TEXT created_at
+    TEXT updated_at
+  }
+  BUDGETS {
+    INTEGER id PK
+    INTEGER event_id FK
+    REAL total_budget
+    TEXT currency
+    TEXT created_at
+    TEXT updated_at
+  }
+  EXPENSES {
+    INTEGER id PK
+    INTEGER event_id FK
+    INTEGER budget_id FK
+    TEXT expense_title
+    TEXT description
+    TEXT category
+    REAL amount
+    TEXT expense_date
+    TEXT approval_status
+    TEXT approved_by
+    TEXT approval_date
+    TEXT approval_remarks
+    TEXT created_at
+    TEXT updated_at
+  }
+  SPONSORSHIPS {
+    INTEGER id PK
+    INTEGER event_id FK
+    TEXT sponsor_name
+    TEXT contact_person
+    TEXT email
+    TEXT phone
+    TEXT sponsorship_category
+    REAL sponsorship_amount
+    TEXT payment_status
+    TEXT description
+    TEXT created_at
+    TEXT updated_at
+  }
+  NOTIFICATIONS {
+    INTEGER id PK
+    TEXT recipient_email
+    TEXT notification_type
+    TEXT subject
+    INTEGER related_event_id FK
+    INTEGER related_record_id
+    TEXT delivery_status
+    TEXT delivery_mode
+    TEXT scheduled_reminder_at
+    TEXT error_message
+    TEXT sent_at
+    TEXT created_at
+  }
+  RESOURCES {
+    INTEGER id PK
+    TEXT resource_name UK
+    TEXT category
+    INTEGER total_quantity
+    TEXT availability_status
+    TEXT created_at
+    TEXT updated_at
+  }
+  RESOURCE_ASSIGNMENTS {
+    INTEGER id PK
+    INTEGER event_id FK
+    INTEGER resource_id FK
+    INTEGER quantity
+    TEXT status
+    TEXT created_at
+  }

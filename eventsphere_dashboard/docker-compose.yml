@@ -1,0 +1,73 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      DB_PATH: /app/data/eventsphere.sqlite
+      CORS_ORIGINS: "${CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}"
+      NOTIFICATION_MODE: "${NOTIFICATION_MODE:-test}"
+      SMTP_ALLOW_DELIVERY: "${SMTP_ALLOW_DELIVERY:-false}"
+      SMTP_ALLOWED_RECIPIENTS: "${SMTP_ALLOWED_RECIPIENTS:-}"
+      SMTP_HOST: "${SMTP_HOST:-}"
+      SMTP_PORT: "${SMTP_PORT:-587}"
+      SMTP_SECURE: "${SMTP_SECURE:-false}"
+      SMTP_USER: "${SMTP_USER:-}"
+      SMTP_PASS: "${SMTP_PASS:-}"
+      SMTP_FROM: "${SMTP_FROM:-EventSphere <no-reply@eventsphere.test>}"
+      REMINDERS_ENABLED: "${REMINDERS_ENABLED:-false}"
+      REMINDER_CHECK_CRON: "${REMINDER_CHECK_CRON:-*/15 * * * *}"
+      REMINDER_LEAD_HOURS: "${REMINDER_LEAD_HOURS:-24}"
+      EVENT_TIME_ZONE: "${EVENT_TIME_ZONE:-Asia/Kolkata}"
+      ORGANIZER_EMAIL: "${ORGANIZER_EMAIL:-}"
+    volumes:
+      - eventsphere_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      start_period: 15s
+      retries: 5
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    profiles:
+      - production
+    environment:
+      APP_DOMAIN: "${APP_DOMAIN:-localhost}"
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      frontend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  eventsphere_data:
+  caddy_data:
+  caddy_config:
