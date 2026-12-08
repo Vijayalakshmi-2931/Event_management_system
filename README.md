@@ -52,7 +52,7 @@ EventSphere/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/mdtaksir14/Event_management_system.git
+git clone https://github.com/vijayalakshmi-2931/Event_management_system.git
 ```
 
 ### 2. Open the project folder
@@ -101,7 +101,7 @@ Make sure the backend is running before using features that require API connecti
 
 ## Project Team alone
 
-- Md Taksir Alam
+- vijayalakshmi
 
 
 ## Academic Project
